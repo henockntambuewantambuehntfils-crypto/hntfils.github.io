@@ -4,346 +4,336 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Site officiel de Henock Ntambue, HNT FILS. Découvrez son parcours, ses ambitions et ses projets.">
+<meta name="description" content="Portail officiel HNT FILS : identité, carrière, entreprises, investissements et projets de Henock Ntambue.">
+<meta name="author" content="Henock Ntambue - HNT FILS">
 <meta name="theme-color" content="#080808">
-<title>HENOCK NTAMBUE | HNT FILS</title>
+<title>HNT FILS | Portail officiel</title>
 
 <style>
 :root {
+  --gold:#d6ad55;
+  --gold2:#f3d68b;
   --black:#080808;
-  --panel:#141414;
-  --gold:#d6b15b;
-  --lightgold:#f5dfa1;
-  --white:#f7f4ed;
-  --gray:#aaa;
+  --panel:#151515;
+  --muted:#b9b9b9;
 }
-
 * {box-sizing:border-box;margin:0;padding:0}
 html {scroll-behavior:smooth}
 body {
   background:var(--black);
-  color:var(--white);
+  color:#fff;
   font-family:Arial,Helvetica,sans-serif;
   line-height:1.7;
 }
-a {text-decoration:none;color:inherit}
-.container {width:min(1150px,90%);margin:auto}
-
-/* NAVIGATION */
+a {color:inherit;text-decoration:none}
 header {
+  background:#101010;
+  border-bottom:1px solid #80652e;
+  padding:18px 6%;
   position:sticky;
   top:0;
   z-index:100;
-  background:rgba(8,8,8,.96);
-  border-bottom:1px solid #4a3a1c;
 }
-nav {
-  min-height:75px;
+.nav {
   display:flex;
+  align-items:center;
   justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-.logo {
-  color:var(--gold);
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:3px;
-}
-.navlinks {
-  display:flex;
   flex-wrap:wrap;
-  gap:20px;
-  font-size:13px;
+  gap:15px;
 }
-.navlinks a:hover {color:var(--gold)}
-
-/* ACCUEIL */
+.logo {font-size:25px;font-weight:bold;color:var(--gold)}
+nav {display:flex;flex-wrap:wrap;gap:15px}
+nav a {font-size:13px;color:#eee}
+nav a:hover {color:var(--gold)}
 .hero {
-  min-height:680px;
+  min-height:490px;
+  padding:100px 8%;
   display:flex;
   align-items:center;
-  justify-content:center;
-  text-align:center;
-  background:
-  radial-gradient(circle at center,#59431b55,transparent 55%),
-  linear-gradient(135deg,#17130b,#080808 65%);
-  position:relative;
-  overflow:hidden;
+  background:linear-gradient(110deg,#080808 35%,#252016);
 }
-.hero:before {
-  content:"";
-  position:absolute;
-  inset:30px;
-  border:1px solid #d6b15b55;
-  pointer-events:none;
-}
-.hero-content {padding:80px 15px;position:relative}
-.tag {
-  color:var(--gold);
-  text-transform:uppercase;
-  letter-spacing:5px;
-  font-size:12px;
-}
-.hero h1 {
-  font-size:clamp(42px,8vw,90px);
-  line-height:1.1;
-  margin:25px 0 12px;
-  letter-spacing:3px;
-}
+.hero-content {max-width:800px}
+.eyebrow {color:var(--gold);letter-spacing:4px;font-size:12px}
+h1 {font-size:clamp(38px,8vw,75px);line-height:1.1;margin:20px 0}
 .gold {color:var(--gold)}
-.hero h2 {
-  font-size:22px;
-  color:var(--lightgold);
-  letter-spacing:8px;
-}
-.hero p {
-  max-width:650px;
-  margin:25px auto;
-  color:#ccc;
-}
+.hero p {color:#ddd;max-width:650px}
+.actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn {
   display:inline-block;
-  margin-top:20px;
-  padding:13px 28px;
+  padding:12px 21px;
   border:1px solid var(--gold);
-  color:var(--gold);
-  letter-spacing:2px;
-  font-size:12px;
-  transition:.3s;
-}
-.btn:hover {
-  background:var(--gold);
-  color:#080808;
-}
-
-/* SECTIONS */
-section {padding:90px 0;border-bottom:1px solid #292216}
-.section-label {
-  color:var(--gold);
-  letter-spacing:4px;
-  text-transform:uppercase;
-  font-size:12px;
-}
-.section-title {
-  font-size:36px;
-  margin:12px 0 35px;
-}
-.card {
-  background:linear-gradient(145deg,#191919,#101010);
-  border:1px solid #46391f;
-  padding:28px;
   border-radius:5px;
+  color:var(--gold);
+  font-weight:bold;
 }
-.card h3 {color:var(--lightgold);margin-bottom:12px}
-.card p {color:#bbb;margin-bottom:10px}
+.btn.primary {background:var(--gold);color:#111}
+section {padding:75px 7%;scroll-margin-top:90px}
+.section-head {margin-bottom:30px}
+.section-head small {color:var(--gold);letter-spacing:3px}
+h2 {font-size:32px;margin:8px 0;color:var(--gold)}
+h3 {color:var(--gold);margin-bottom:10px}
+p {color:#ccc}
 .grid {
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:22px;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
 }
-
-/* GALERIE */
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
+.card {
+  background:var(--panel);
+  border:1px solid #35302a;
+  border-radius:9px;
+  padding:24px;
 }
+.card:hover {border-color:var(--gold)}
+.card p {font-size:14px}
+.number {font-size:25px;color:var(--gold);margin-bottom:8px}
+.alt {background:#101010}
+ul {padding-left:20px;color:#ccc}
+li {margin:8px 0}
 .gallery img {
-  width:100%;
-  height:300px;
-  object-fit:cover;
-  border:2px solid var(--gold);
-  border-radius:7px;
-  transition:transform .35s,box-shadow .35s;
+  width:100%;height:230px;object-fit:cover;
+  border-radius:8px;border:1px solid #50432b;
 }
-.gallery img:hover {
-  transform:scale(1.035);
-  box-shadow:0 0 25px #d6b15b55;
+.search {
+  width:100%;padding:14px;background:#171717;
+  border:1px solid #78602e;color:white;border-radius:6px;
+  margin-bottom:22px;
 }
-
-/* CONTACT */
-.contact p {margin:12px 0;color:#ccc}
+.contact a {color:var(--gold);overflow-wrap:anywhere}
 footer {
-  padding:35px 15px;
-  text-align:center;
-  color:#999;
-  font-size:13px;
+  padding:35px 7%;text-align:center;
+  background:#050505;border-top:1px solid #6d5528;
 }
-footer span {color:var(--gold)}
-
-@media(max-width:750px) {
-  nav {flex-direction:column;padding:17px 0}
-  .navlinks {justify-content:center;gap:12px}
-  .hero {min-height:570px}
-  .hero:before {inset:15px}
-  .grid {grid-template-columns:1fr}
-  .gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .gallery img {height:220px}
-  section {padding:65px 0}
-  .section-title {font-size:29px}
-}
-@media(max-width:380px) {
-  .gallery {grid-template-columns:1fr}
+footer p {font-size:13px}
+@media(max-width:650px) {
+  header {padding:15px 5%}
+  .nav {display:block}
+  nav {margin-top:12px;gap:12px}
+  nav a {font-size:12px}
+  section {padding:55px 6%}
+  .hero {padding:75px 7%}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-<nav class="container">
+<div class="nav">
 <a class="logo" href="#accueil">HNT FILS</a>
-<div class="navlinks">
+<nav>
 <a href="#accueil">Accueil</a>
-<a href="#apropos">À propos</a>
-<a href="#parcours">Parcours</a>
+<a href="#identite">Identité</a>
+<a href="#carriere">Carrière</a>
+<a href="#sciences">Pharmacie</a>
+<a href="#entreprises">Entreprises</a>
 <a href="#projets">Projets</a>
-<a href="#galerie">Galerie</a>
 <a href="#contact">Contact</a>
-</div>
 </nav>
+</div>
 </header>
 
 <main>
-
 <section class="hero" id="accueil">
-<div class="hero-content container">
-<div class="tag">Site personnel officiel</div>
+<div class="hero-content">
+<div class="eyebrow">PORTAIL OFFICIEL</div>
 <h1>HENOCK<br><span class="gold">NTAMBUE</span></h1>
-<h2>HNT FILS</h2>
-<p>
-Bienvenue dans mon univers. Un espace consacré à mon identité,
-à mon parcours, à mes ambitions et à ma vision de l'avenir.
-</p>
-<a class="btn" href="#apropos">DÉCOUVRIR MON UNIVERS</a>
-</div>
-</section>
-
-<section id="apropos">
-<div class="container">
-<div class="section-label">Présentation</div>
-<h2 class="section-title">À propos de moi</h2>
-<div class="card">
-<h3>Henock Ntambue — HNT FILS</h3>
-<p>
-Je suis Henock Ntambue, passionné par le savoir,
-le développement personnel, la science et l'innovation.
-</p>
-<p>
-HNT FILS représente une identité, une vision et une ambition :
-avancer avec discipline, apprendre continuellement
-et construire des projets durables.
-</p>
-<p><strong class="gold">Ma devise :</strong> Ambition, savoir et excellence.</p>
+<h3>HNT FILS</h3>
+<p>Identité, carrière, entreprises, investissements et innovation. Découvrez un parcours, une vision et des ambitions tournés vers l'avenir.</p>
+<div class="actions">
+<a class="btn primary" href="#identite">Découvrir mon univers</a>
+<a class="btn" href="#contact">Me contacter</a>
 </div>
 </div>
 </section>
 
-<section id="parcours">
-<div class="container">
-<div class="section-label">Formation et évolution</div>
-<h2 class="section-title">Mon parcours</h2>
+<section id="identite">
+<div class="section-head"><small>01 / IDENTITÉ</small><h2>Identité personnelle</h2></div>
 <div class="grid">
 <div class="card">
-<h3>Sciences pharmaceutiques</h3>
-<p>
-Je poursuis un parcours de formation en sciences pharmaceutiques,
-avec un intérêt particulier pour les connaissances scientifiques
-et le domaine du médicament.
-</p>
+<h3>Qui suis-je ?</h3>
+<p>Je suis Henock Ntambue, connu sous le nom HNT. Ce portail présente mon identité, mon parcours et mes ambitions personnelles et professionnelles.</p>
 </div>
 <div class="card">
-<h3>Développement personnel</h3>
-<p>
-La discipline, la recherche du savoir et l'amélioration
-continue constituent des valeurs importantes de mon parcours.
-</p>
+<h3>Mes valeurs</h3>
+<p>Excellence, discipline, responsabilité, créativité, respect et engagement dans la réalisation de mes objectifs.</p>
 </div>
+<div class="card">
+<h3>Ma vision</h3>
+<p>Construire progressivement un parcours professionnel solide et développer des initiatives utiles et durables.</p>
 </div>
 </div>
 </section>
 
-<section id="projets">
-<div class="container">
-<div class="section-label">Vision et réalisations</div>
-<h2 class="section-title">Mes projets et ambitions</h2>
+<section class="alt" id="carriere">
+<div class="section-head"><small>02 / PARCOURS</small><h2>Carrière et formation</h2></div>
 <div class="grid">
 <div class="card">
-<h3>Entrepreneuriat</h3>
-<p>
-Développer des initiatives et des projets économiques
-fondés sur l'innovation et la création de valeur.
-</p>
+<div class="number">01</div>
+<h3>Formation académique</h3>
+<p>Études en sciences pharmaceutiques. Cette rubrique accueillera le parcours académique et les formations.</p>
 </div>
 <div class="card">
-<h3>Innovation et avenir</h3>
-<p>
-Explorer les possibilités offertes par la science,
-la technologie et l'entrepreneuriat.
-</p>
+<div class="number">02</div>
+<h3>Compétences</h3>
+<p>Connaissances scientifiques, informatique, communication, organisation et développement de projets.</p>
 </div>
+<div class="card">
+<div class="number">03</div>
+<h3>Objectifs professionnels</h3>
+<p>Développer une carrière dans le domaine pharmaceutique, industriel et entrepreneurial.</p>
 </div>
 </div>
 </section>
 
-<section id="galerie">
-<div class="container">
-<div class="section-label">Souvenirs et identité</div>
-<h2 class="section-title">Galerie HNT FILS</h2>
-<div class="gallery">
-<img src="IMG_20250929_114559_228~2.jpg" alt="Henock Ntambue">
-<img src="Main@1x.png" alt="HNT FILS">
-<img src="Screenshot_20261118-010110.jpg" alt="Henock Ntambue">
-<img src="file_0000000014cc820bb0ea6665ae1c654c.png" alt="HNT FILS">
-<img src="file_0000000060f082119cd943c6f335ddef~2.jpg" alt="Henock Ntambue">
-<img src="file_000000008e20820bb31b01dd490f2f4b.png" alt="HNT FILS">
+<section id="sciences">
+<div class="section-head"><small>03 / SCIENCES</small><h2>Sciences pharmaceutiques</h2></div>
+<div class="grid">
+<div class="card"><h3>Pharmacie</h3><p>Présentation des connaissances et activités liées aux sciences pharmaceutiques.</p></div>
+<div class="card"><h3>Science galénique</h3><p>Intérêt pour la formulation, la préparation et les formes pharmaceutiques.</p></div>
+<div class="card"><h3>Industrie pharmaceutique</h3><p>Ambitions dans la fabrication, la qualité, la recherche et l'innovation pharmaceutiques.</p></div>
+</div>
+</section>
+
+<section class="alt" id="entreprises">
+<div class="section-head"><small>04 / ENTREPRENEURIAT</small><h2>Entreprises et activités</h2></div>
+<div class="grid">
+<div class="card"><h3>Groupe HNT FILS</h3><p>Présentation générale de la vision entrepreneuriale et des futures activités du groupe.</p></div>
+<div class="card"><h3>Commerce et services</h3><p>Espace destiné à présenter les activités commerciales et les services développés.</p></div>
+<div class="card"><h3>Développement</h3><p>Présentation des sociétés, partenaires et nouvelles initiatives lorsqu'elles seront établies.</p></div>
+</div>
+</section>
+
+<section id="investissements">
+<div class="section-head"><small>05 / FINANCE</small><h2>Investissements</h2></div>
+<div class="grid">
+<div class="card">
+<h3>HNT INVEST</h3>
+<p>Projet entrepreneurial consacré au commerce, aux initiatives économiques et au développement des activités d'investissement.</p>
+</div>
+<div class="card">
+<h3>Vision économique</h3>
+<p>Développer des projets structurés, responsables et durables.</p>
 </div>
 </div>
+</section>
+
+<section class="alt" id="projets">
+<div class="section-head"><small>06 / INNOVATION</small><h2>Projets et innovation</h2></div>
+<div class="grid">
+<div class="card"><h3>Technologie</h3><p>Projets numériques, plateformes et solutions technologiques.</p></div>
+<div class="card"><h3>Innovation</h3><p>Recherche de nouvelles idées et développement de solutions pratiques.</p></div>
+<div class="card"><h3>Construction et immobilier</h3><p>Espace réservé aux projets architecturaux et immobiliers futurs.</p></div>
+</div>
+</section>
+
+<section id="realisations">
+<div class="section-head"><small>07 / PORTFOLIO</small><h2>Réalisations et expériences</h2></div>
+<div class="card">
+<p>Cette rubrique présentera les travaux réalisés, les expériences, les distinctions et les réalisations vérifiables au fil du parcours.</p>
+</div>
+</section>
+
+<section class="alt" id="actualites">
+<div class="section-head"><small>08 / INFORMATIONS</small><h2>Actualités et annonces</h2></div>
+<div class="card">
+<h3>Bienvenue dans les actualités HNT FILS</h3>
+<p>Les nouvelles annonces, informations et événements officiels seront publiés dans cet espace.</p>
+</div>
+</section>
+
+<section id="publications">
+<div class="section-head"><small>09 / CONNAISSANCES</small><h2>Publications et articles</h2></div>
+<div class="grid">
+<div class="card"><h3>Articles</h3><p>Réflexions et contenus professionnels.</p></div>
+<div class="card"><h3>Documents</h3><p>Espace destiné aux documents et ressources à partager.</p></div>
+<div class="card"><h3>Connaissances</h3><p>Contenus scientifiques, technologiques et entrepreneuriaux.</p></div>
+</div>
+</section>
+
+<section class="alt" id="galerie">
+<div class="section-head"><small>10 / MÉDIAS</small><h2>Galerie multimédia</h2></div>
+<div class="grid gallery">
+<img src="IMG_20250929_114559_228~2.jpg" alt="Galerie HNT FILS 1">
+<img src="Main@1x.png" alt="Galerie HNT FILS 2">
+<img src="Screenshot_20261118-010110.jpg" alt="Galerie HNT FILS 3">
+<img src="file_0000000014cc820bb0ea6665ae1c654c.png" alt="Galerie HNT FILS 4">
+<img src="file_0000000060f082119cd943c6f335ddef~2.jpg" alt="Galerie HNT FILS 5">
+<img src="file_000000008e20820bb31b01dd490f2f4b.png" alt="Galerie HNT FILS 6">
+</div>
+</section>
+
+<section id="partenariats">
+<div class="section-head"><small>11 / COLLABORATION</small><h2>Partenariats</h2></div>
+<div class="card">
+<h3>Construisons ensemble</h3>
+<p>Un espace dédié aux propositions de collaboration, aux partenariats professionnels et aux initiatives communes.</p>
+<a class="btn" href="#contact">Proposer une collaboration</a>
+</div>
+</section>
+
+<section class="alt" id="recherche">
+<div class="section-head"><small>12 / EXPLORATION</small><h2>Rechercher dans le portail</h2></div>
+<input class="search" id="siteSearch" type="search" placeholder="Rechercher une rubrique...">
+<div id="searchResults"></div>
 </section>
 
 <section id="contact">
-<div class="container">
-<div class="section-label">Communication</div>
-<<h3>Restonsh2 class="section-title">Contact</h2>
-
+<div class="section-head"><small>13 / CONTACT</small><h2>Restons en contact</h2></div>
+<div class="grid">
 <div class="card contact">
-<h3>Restons en contact</h3>
-
-<p>
-<strong class="gold">E-mail :</strong>
-<a href="mailto:henockntambuewantambuehntfils@gmail.com">
-henockntambuewantambuehntfils@gmail.com
-</a>
-</p>
-
-<p>
-<strong class="gold">WhatsApp :</strong>
-<a href="https://wa.me/243980846550" target="_blank">
-+243 980 846 550
-</a>
-</p>
-
-<p><strong class="gold">Facebook :</strong> Henock Ntambue HNT Fils</p>
-
-<p><strong class="gold">TikTok :</strong> Henock Ntambue HNT Fils</p>
-
-<p><strong class="gold">X :</strong> Henock Ntambue HNT Fils</p>
-
-<p><strong class="gold">Instagram :</strong> Henock Ntambue HNT Fils</p>
+<h3>Coordonnées officielles</h3>
+<p>E-mail : <a href="mailto:henockntambuewantambuehntfils@gmail.com">henockntambuewantambuehntfils@gmail.com</a></p>
+<p>WhatsApp : <a href="https://wa.me/243980846550" target="_blank">+243 980 846 550</a></p>
 </div>
-
-
+<div class="card">
+<h3>Réseaux sociaux</h3>
+<p>Facebook : Henock Ntambue HNT Fils</p>
+<p>TikTok : Henock Ntambue HNT Fils</p>
+<p>X : Henock Ntambue HNT Fils</p>
+<p>Instagram : Henock Ntambue HNT Fils</p>
+</div>
+</div>
+</section>
 </main>
 
 <footer>
-<p>© <span id="year"></span> HENOCK NTAMBUE — HNT FILS.</p>
-<p>Ambition • Savoir • Excellence</p>
+<h3>HNT FILS</h3>
+<p>Henock Ntambue — Portail officiel</p>
+<p>Identité • Carrière • Entreprises • Projets</p>
+<p>© <span id="year"></span> HNT FILS. Tous droits réservés.</p>
 </footer>
 
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
-</script>
+document.getElementById("year").textContent = new Date().getFullYear();
 
+const searchInput = document.getElementById("siteSearch");
+const searchResults = document.getElementById("searchResults");
+const sections = [...document.querySelectorAll("main section")];
+
+searchInput.addEventListener("input", function() {
+  const query = this.value.toLowerCase().trim();
+  searchResults.innerHTML = "";
+  if (!query) return;
+
+  const matches = sections.filter(section =>
+    section.innerText.toLowerCase().includes(query)
+  );
+
+  if (!matches.length) {
+    searchResults.textContent = "Aucun résultat trouvé.";
+    return;
+  }
+
+  matches.forEach(section => {
+    const link = document.createElement("a");
+    link.className = "card";
+    link.style.display = "block";
+    link.style.marginBottom = "10px";
+    link.href = "#" + section.id;
+    link.textContent = section.querySelector("h2")?.innerText || "Rubrique";
+    searchResults.appendChild(link);
+  });
+});
+</script>
 </body>
 </html>
