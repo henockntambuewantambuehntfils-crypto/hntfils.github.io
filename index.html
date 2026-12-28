@@ -499,21 +499,71 @@ function hntAskAI() {
   input.value = "";
 
   const q = question.toLowerCase();
-  let answer = "Merci pour votre message. Je suis HNT AI, l'assistant du portail HNT FILS. Pouvez-vous préciser votre question ?";
+  let answer = "Je suis HNT AI, l'assistant officiel de HNT FILS. Posez-moi votre question et je ferai de mon mieux pour vous répondre.";
 
-  if (q.includes("henock") || q.includes("qui es-tu") || q.includes("qui est hnt")) {
-    answer = "Henock Ntambue est le fondateur du portail HNT FILS. HNT représente son identité et sa vision.";
-  } else if (q.includes("hnt fils")) {
-    answer = "HNT FILS est un portail consacré à l'identité, à la carrière, aux entreprises et aux projets de Henock Ntambue.";
-  } else if (q.includes("pharmacie") || q.includes("galénique")) {
-    answer = "La pharmacie est un domaine central du parcours de Henock Ntambue, avec un intérêt particulier pour la science galénique et l'industrie pharmaceutique.";
-  } else if (q.includes("invest") || q.includes("hnt invest")) {
-    answer = "HNT INVEST est un projet entrepreneurial orienté vers le commerce et le développement économique.";
-  } else if (q.includes("contact") || q.includes("whatsapp") || q.includes("email")) {
-    answer = "Vous pouvez contacter HNT FILS par WhatsApp au +243 980 846 550 ou par e-mail à henockntambuewantambuehntfils@gmail.com.";
-  } else if (q.includes("bonjour") || q.includes("salut") || q.includes("bonsoir")) {
-    answer = "Bonjour et bienvenue sur le portail officiel HNT FILS ! Comment puis-je vous aider ?";
+const knowledge = [
+  {
+    keywords: ["qui est henock", "henock ntambue", "qui est hnt"],
+    response: "Henock Ntambue, connu sous les initiales HNT, est le fondateur de l'univers HNT FILS. Il est pharmacien en formation et passionné de science galénique."
+  },
+  {
+    keywords: ["hnt fils", "portail hnt"],
+    response: "HNT FILS est un univers personnel et professionnel consacré à l'identité, à la formation, à la carrière, aux entreprises et aux projets de Henock Ntambue."
+  },
+  {
+    keywords: ["pharmacie", "pharmacien", "galenique", "galénique"],
+    response: "Henock Ntambue poursuit une formation en pharmacie. Il s'intéresse particulièrement à la science galénique et à l'industrie pharmaceutique."
+  },
+  {
+    keywords: ["hnt invest", "investissement", "investir"],
+    response: "HNT INVEST est un projet entrepreneurial de Henock Ntambue, orienté vers le commerce, les investissements et le développement économique."
+  },
+  {
+    keywords: ["entreprise", "entreprises", "activite", "activité"],
+    response: "L'univers HNT FILS ambitionne de réunir plusieurs activités entrepreneuriales et professionnelles sous une même vision."
+  },
+  {
+    keywords: ["projet", "projets", "ambition", "avenir"],
+    response: "La vision HNT FILS est de construire un univers durable associant formation, entrepreneuriat, innovation et développement."
+  },
+  {
+    keywords: ["contact", "whatsapp", "email", "e-mail"],
+    response: "Vous pouvez contacter HNT FILS par WhatsApp au +243 980 846 550 ou par e-mail à henockntambuewantambuehntfils@gmail.com."
+  },
+  {
+    keywords: ["bonjour", "salut", "bonsoir", "coucou"],
+    response: "Bonjour et bienvenue dans HNT AI ! Je suis heureux de vous accueillir. Que souhaitez-vous savoir sur HNT FILS ?"
+  },
+  {
+    keywords: ["merci", "remercie"],
+    response: "Avec plaisir ! HNT AI reste à votre disposition pour vous renseigner sur l'univers HNT FILS."
   }
+];
+
+const normalizedQuestion = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+const match = knowledge.find(item =>
+  item.keywords.some(keyword =>
+    normalizedQuestion.includes(
+      keyword.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    )
+  )
+);
+
+if (match) {
+  answer = match.response;
+}
+  setTimeout(function() {
+  addMessage(answer, "hnt-bot");
+}, 500);
+}
+
+document.getElementById("hnt-ai-input").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    hntAskAI();
+  }
+});
+</script>
 
   setTimeout(function() {
     addMessage(answer, "hnt-bot");
