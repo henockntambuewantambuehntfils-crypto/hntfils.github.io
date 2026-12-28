@@ -334,6 +334,116 @@ searchInput.addEventListener("input", function() {
     searchResults.appendChild(link);
   });
 });
+
+  <!-- HNT AI -->
+<style>
+#hnt-ai-button {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  background: #d4af37;
+  color: #111;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 9999;
+}
+#hnt-ai-chat {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  right: 15px;
+  width: 310px;
+  max-width: calc(100vw - 30px);
+  height: 400px;
+  background: #111;
+  color: white;
+  border: 1px solid #d4af37;
+  border-radius: 15px;
+  z-index: 9999;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+#hnt-ai-chat header {
+  background: #d4af37;
+  color: #111;
+  padding: 14px;
+  font-weight: bold;
+}
+#hnt-ai-messages {
+  height: 285px;
+  overflow-y: auto;
+  padding: 12px;
+  font-size: 14px;
+}
+#hnt-ai-input {
+  width: 72%;
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+}
+#hnt-ai-send {
+  padding: 10px;
+  background: #d4af37;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+}
+</style>
+
+<button id="hnt-ai-button" onclick="hntToggleAI()">✦ HNT AI</button>
+
+<div id="hnt-ai-chat">
+  <header>
+    ✦ HNT AI
+    <span onclick="hntToggleAI()" style="float:right;cursor:pointer">✕</span>
+  </header>
+
+  <div id="hnt-ai-messages">
+    <p><b>HNT AI :</b> Bonjour ! Je suis l'assistant de HNT FILS. Posez-moi vos questions sur Henock Ntambue et ses projets.</p>
+  </div>
+
+  <div style="padding:10px">
+    <input id="hnt-ai-input" placeholder="Écrivez votre question...">
+    <button id="hnt-ai-send" onclick="hntAskAI()">➤</button>
+  </div>
+</div>
+
+<script>
+function hntToggleAI() {
+  const chat = document.getElementById("hnt-ai-chat");
+  chat.style.display = chat.style.display === "block" ? "none" : "block";
+}
+
+function hntAskAI() {
+  const input = document.getElementById("hnt-ai-input");
+  const messages = document.getElementById("hnt-ai-messages");
+  const question = input.value.trim().toLowerCase();
+
+  if (!question) return;
+
+  messages.innerHTML += "<p><b>Vous :</b> " + input.value.replace(/[&<>"]/g, "") + "</p>";
+
+  let answer = "Merci pour votre question. Pour en savoir plus, consultez les rubriques officielles du portail HNT FILS.";
+
+  if (question.includes("henock") || question.includes("qui es-tu") || question.includes("qui est")) {
+    answer = "Henock Ntambue est à l'origine de l'univers HNT FILS. Il est pharmacien en formation et passionné de science galénique.";
+  } else if (question.includes("hnt fils")) {
+    answer = "HNT FILS est un portail personnel et professionnel consacré à l'identité, à la carrière, aux entreprises et aux projets de Henock Ntambue.";
+  } else if (question.includes("invest")) {
+    answer = "HNT INVEST est un projet orienté vers le commerce et l'investissement.";
+  } else if (question.includes("pharmacie") || question.includes("galénique")) {
+    answer = "Henock Ntambue s'intéresse aux sciences pharmaceutiques et à la science galénique.";
+  } else if (question.includes("contact") || question.includes("whatsapp")) {
+    answer = "Vous pouvez contacter HNT FILS par WhatsApp au +243980846550 ou par e-mail à henockntambuewantambuehntfils@gmail.com.";
+  }
+
+  messages.innerHTML += "<p><b>HNT AI :</b> " + answer + "</p>";
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
 </script>
 </body>
 </html>
