@@ -188,56 +188,99 @@ footer p {font-size:13px}
 
 </section>
   <dialog id="hntObservatoire"
-  style="width:90%;max-width:850px;max-height:85vh;
-  overflow-y:auto;background:#101010;color:white;
-  border:1px solid #d6ad55;border-radius:12px;
-  padding:25px;margin:auto;">
+style="width:90%;max-width:850px;max-height:85vh;
+overflow-y:auto;background:#101010;color:white;
+border:1px solid #d6ad55;border-radius:12px;
+padding:25px;margin:auto;">
 
-  <div style="text-align:center;">
-    <span style="color:#d6ad55;">HNT FILS</span>
-    <h2 style="color:#d6ad55;">OBSERVATOIRE NUMÉRIQUE</h2>
-    <p>TABLEAU DE BORD STATISTIQUE</p>
-  </div>
+<div style="text-align:center;">
+<span style="color:#d6ad55;">HNT FILS</span>
+<h2 style="color:#d6ad55;">OBSERVATOIRE NUMÉRIQUE</h2>
+<p>TABLEAU DE BORD STATISTIQUE</p>
+<p id="hntDate">Chargement...</p>
+</div>
 
-  <div class="grid">
-    <div class="card">
-      <h3>Visiteurs</h3>
-      <p>Données réelles après connexion du service.</p>
-    </div>
+<div class="grid">
 
-    <div class="card">
-      <h3>Consultations</h3>
-      <p>Données réelles après connexion du service.</p>
-    </div>
+<div class="card">
+<h3>Visiteurs</h3>
+<p id="hntVisiteurs">Chargement...</p>
+</div>
 
-    <div class="card">
-      <h3>Pays visiteurs</h3>
-      <p>Répartition géographique à venir.</p>
-    </div>
+<div class="card">
+<h3>Consultations</h3>
+<p id="hntConsultations">Chargement...</p>
+</div>
 
-    <div class="card">
-      <h3>Pages populaires</h3>
-      <p>Classement à venir.</p>
-    </div>
-  </div>
+<div class="card">
+<h3>Pays visiteurs</h3>
+<div id="hntPays">Chargement...</div>
+</div>
 
-  <div class="card" style="margin-top:20px;">
-    <h3>ÉVOLUTION DE L'AUDIENCE</h3>
-    <p>Graphique des visites par jour.</p>
-    <p>En attente des données statistiques réelles.</p>
-  </div>
+<div class="card">
+<h3>Pages populaires</h3>
+<div id="hntPages">Chargement...</div>
+</div>
 
-  <p style="text-align:center;color:#d6ad55;">
-    HNT FILS — STATISTIQUES OFFICIELLES
-  </p>
+</div>
 
-  <div style="text-align:center;">
-    <button onclick="document.getElementById('hntObservatoire').close()">
-      Fermer
-    </button>
-  </div>
+<div class="card" style="margin-top:20px;">
+<h3>ÉVOLUTION DE L'AUDIENCE</h3>
+<div id="hntEvolution">Chargement...</div>
+</div>
+
+<p id="hntStatut" style="text-align:center;color:#d6ad55;">
+Connexion aux statistiques...
+</p>
+
+<div style="text-align:center;">
+<button onclick="document.getElementById('hntObservatoire').close()">
+Fermer
+</button>
+</div>
 
 </dialog>
+
+<script>
+async function chargerObservatoire() {
+  const url = "https://script.google.com/macros/s/AKfycbyDy9peE1VxiYtkACFQiKLZQqXu6z3hdWxbqfXXlaHyiM-lfL2Rm6kb0039opJ2sc0R/exec";
+
+  try {
+    const reponse = await fetch(url);
+    const data = await reponse.json();
+
+    document.getElementById("hntVisiteurs").textContent = data.visiteurs;
+    document.getElementById("hntConsultations").textContent = data.consultations;
+
+    document.getElementById("hntPays").innerHTML =
+      data.pays.map(p => "<p>" +
+      p.dimensionValues[0].value + " : " +
+      p.metricValues[0].value + "</p>").join("");
+
+    document.getElementById("hntPages").innerHTML =
+      data.pages.map(p => "<p>" +
+      p.dimensionValues[0].value + " : " +
+      p.metricValues[0].value + "</p>").join("");
+
+    document.getElementById("hntEvolution").innerHTML =
+      data.evolution.map(p => "<p>" +
+      p.dimensionValues[0].value + " : " +
+      p.metricValues[0].value + " consultations</p>").join("");
+
+    document.getElementById("hntDate").textContent =
+      "Période : 30 derniers jours";
+
+    document.getElementById("hntStatut").textContent =
+      "Données réelles Google Analytics";
+
+  } catch (erreur) {
+    document.getElementById("hntStatut").textContent =
+      "Impossible de charger les statistiques. Réessayez plus tard.";
+  }
+}
+
+chargerObservatoire();
+</script>
   
 <section id="identite">  
 <div class="section-head"><small>01 / IDENTITÉ</small><h2>Identité personnelle</h2></div>  
