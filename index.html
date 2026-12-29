@@ -123,12 +123,14 @@ footer p {font-size:13px}
 }
   /* ANIMATIONS DES 8 SIGNATURES HNT FILS */
 .hnt-signatures {
-  position: relative;
-  height: 190px;
+  position: absolute;
+  inset: 0;
+  height: auto;
   overflow: hidden;
-  margin-bottom: 20px;
+  margin: 0;
+  pointer-events: none;
+  z-index: 3;
 }
-
 .signature {
   position: absolute;
   color: white;
@@ -228,6 +230,8 @@ footer p {font-size:13px}
   padding:35px 25px;
   margin:35px auto;
   max-width:1200px;
+  position:relative;
+  overflow:hidden;
 ">
 <div class="hnt-signatures">
   <span class="signature s1">HENOCK NTAMBUE HNT FILS</span>
