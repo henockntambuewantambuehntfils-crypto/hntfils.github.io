@@ -612,7 +612,9 @@ chargerObservatoire();
         <small>MON PÈRE</small>
         <strong>NTAMBUE KABAMUSUE HENOCK</strong>
       </div>
-      <button class="famille-photo">PHOTO À AJOUTER</button>
+      <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-hnt')">
+  PHOTO À AJOUTER
+</button>
     </div>
 
     <div class="famille-ligne">
@@ -620,7 +622,9 @@ chargerObservatoire();
         <small>MA MÈRE</small>
         <strong>KABONGOJI NGALULA MARTHE</strong>
       </div>
-      <button class="famille-photo">PHOTO À AJOUTER</button>
+      <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-pere')">
+  PHOTO À AJOUTER
+</button>
     </div>
 
     <div class="famille-ligne">
@@ -628,7 +632,9 @@ chargerObservatoire();
         <small>AÎNÉ</small>
         <strong>NTAMBUE WANTAMBUE HENOCK HNT FILS</strong>
       </div>
-      <button class="famille-photo">PHOTO À AJOUTER</button>
+      <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-hnt')">
+  PHOTO À AJOUTER
+</button>
     </div>
 
     <div class="famille-ligne">
@@ -636,7 +642,9 @@ chargerObservatoire();
         <small>PETITE SŒUR</small>
         <strong>KAKUMBANYI NTAMBUE REBECCA</strong>
       </div>
-      <button class="famille-photo">PHOTO À AJOUTER</button>
+      <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-hnt')">
+  PHOTO À AJOUTER
+</button>
     </div>
 
     <div class="famille-ligne">
@@ -644,7 +652,9 @@ chargerObservatoire();
         <small>PETIT FRÈRE</small>
         <strong>MUYAYA NTAMBUE JOSEPH</strong>
       </div>
-      <button class="famille-photo">PHOTO À AJOUTER</button>
+      <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-hnt')">
+  PHOTO À AJOUTER
+</button>
     </div>
 
     <div class="famille-ligne">
@@ -652,7 +662,9 @@ chargerObservatoire();
         <small>PETITE SŒUR</small>
         <strong>KABENDI NTAMBUE MAMIE</strong>
       </div>
-      <button class="famille-photo">PHOTO À AJOUTER</button>
+      <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-hnt')">
+  PHOTO À AJOUTER
+</button>
     </div>
 
     <div class="famille-ligne">
@@ -660,7 +672,9 @@ chargerObservatoire();
         <small>PETIT FRÈRE</small>
         <strong>MALANGU NTAMBUE WILLIAM</strong>
       </div>
-      <button class="famille-photo">PHOTO À AJOUTER</button>
+      <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-hnt')">
+  PHOTO À AJOUTER
+</button>
     </div>
 
     <div class="famille-ligne">
@@ -668,7 +682,9 @@ chargerObservatoire();
         <small>PETIT FRÈRE</small>
         <strong>KADILU NTAMBUE JOËL</strong>
       </div>
-      <button class="famille-photo">PHOTO À AJOUTER</button>
+      <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-hnt')">
+  PHOTO À AJOUTER
+</button>
     </div>
 
     <div class="famille-ligne">
@@ -676,7 +692,9 @@ chargerObservatoire();
         <small>PETITE SŒUR CADETTE</small>
         <strong>MERVEILLE MERVEILLE</strong>
       </div>
-      <button class="famille-photo">PHOTO À AJOUTER</button>
+      <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-hnt')">
+  PHOTO À AJOUTER
+</button>
     </div>
 
   </div>
@@ -687,6 +705,43 @@ chargerObservatoire();
     </button>
   </div>
 </dialog>
+  <!-- FENÊTRE AGRANDISSEMENT PHOTO FAMILIALE -->
+<dialog id="hntPhotoFamille" style="
+  width:90%;
+  max-width:500px;
+  background:#101010;
+  color:white;
+  border:1px solid #d6ad55;
+  border-radius:14px;
+  padding:15px;
+  margin:auto;
+  text-align:center;
+">
+  <h3 style="color:#d6ad55;">HNT FILS — ESPACE FAMILIAL</h3>
+
+  <img id="imageFamilleAgrandie"
+       src=""
+       alt="Photo familiale"
+       style="
+         width:100%;
+         max-height:65vh;
+         object-fit:contain;
+         border-radius:10px;
+       ">
+
+  <button onclick="document.getElementById('hntPhotoFamille').close()">
+    FERMER
+  </button>
+</dialog>
+  <script>
+function ouvrirPhotoFamille(nomPhoto) {
+  const image = document.getElementById("imageFamilleAgrandie");
+
+  image.src = "images/" + nomPhoto + ".jpg";
+
+  document.getElementById("hntPhotoFamille").showModal();
+}
+</script>
 
 <section id="sciences">
 <div class="section-head"><small>03 / SCIENCES</small><h2>Sciences pharmaceutiques</h2></div>  
