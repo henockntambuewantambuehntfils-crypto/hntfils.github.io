@@ -734,10 +734,23 @@ chargerObservatoire();
   </button>
 </dialog>
   <script>
+<script>
 function ouvrirPhotoFamille(nomPhoto) {
   const image = document.getElementById("imageFamilleAgrandie");
 
-  image.src = "images/" + nomPhoto + ".jpg";
+  const photos = {
+    "photo-pere": "PAPA.jpg",
+    "photo-mere": "mère.jpg",
+    "photo-hnt": "Henock fils.jpg",
+    "photo-rebecca": "Rebecca.jpg",
+    "photo-joseph": "Joseph.jpg",
+    "photo-mamie": "mamie.jpg",
+    "photo-william": "William.jpg",
+    "photo-joel": "Joël.jpg",
+    "photo-merveille": "merveille.jpg"
+  };
+
+  image.src = "images/" + photos[nomPhoto];
 
   document.getElementById("hntPhotoFamille").showModal();
 }
