@@ -612,7 +612,8 @@ chargerObservatoire();
         <small>MON PÈRE</small>
         <strong>NTAMBUE KABAMUSUE HENOCK</strong>
       </div>
-     <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-pere')">
+     <button class="famille-photo" 
+       onclick="ouvrirPhotoFamille('photo-pere')">
   <img src="images/PAPA.jpg" alt="Photo de mon père"
        style="width:100%;height:100%;object-fit:cover;border-radius:7px;">
      </button> 
@@ -734,8 +735,8 @@ chargerObservatoire();
     FERMER
   </button>
 </dialog>
-  <script>
 <script>
+  
 function ouvrirPhotoFamille(nomPhoto) {
   const image = document.getElementById("imageFamilleAgrandie");
 
