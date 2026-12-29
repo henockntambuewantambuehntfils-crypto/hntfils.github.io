@@ -359,15 +359,20 @@ function dessinerGraphique(donnees) {
   ctx.fillStyle = "#d6ad55";
   ctx.font = "10px Arial";
 
-  ctx.fillText(points[0].date, 5, hauteur - 8);
+  const dateDebut = points[0].date;
+const dateFormatee = dateDebut.slice(6, 8) + "/" +
+                     dateDebut.slice(4, 6) + "/" +
+                     dateDebut.slice(0, 4);
 
+ctx.fillText(dateFormatee, 5, hauteur - 8);
   if (points.length > 1) {
-    ctx.fillText(
-      points[points.length - 1].date,
-      largeur - 85,
-      hauteur - 8
-    );
-  }
+  const derniereDate = points[points.length - 1].date;
+
+  const dateFin = derniereDate.slice(6, 8) + "/" +
+                  derniereDate.slice(4, 6) + "/" +
+                  derniereDate.slice(0, 4);
+
+  ctx.fillText(dateFin, largeur - 85, hauteur - 8);
 }
   
 chargerObservatoire();
