@@ -226,7 +226,9 @@ padding:25px;margin:auto;">
 
 <div class="card" style="margin-top:20px;">
 <h3>ÉVOLUTION DE L'AUDIENCE</h3>
-<div id="hntEvolution">Chargement...</div>
+<div style="width:100%;overflow-x:auto;">
+  <canvas id="hntGraphique" height="180"
+  style="width:100%;min-width:300px;"></canvas>
 </div>
 
 <p id="hntStatut" style="text-align:center;color:#d6ad55;">
@@ -262,10 +264,7 @@ async function chargerObservatoire() {
       p.dimensionValues[0].value + " : " +
       p.metricValues[0].value + "</p>").join("");
 
-    document.getElementById("hntEvolution").innerHTML =
-      data.evolution.map(p => "<p>" +
-      p.dimensionValues[0].value + " : " +
-      p.metricValues[0].value + " consultations</p>").join("");
+    dessinerGraphique(data.evolution);
 
     document.getElementById("hntDate").textContent =
       "Période : 30 derniers jours";
@@ -275,7 +274,90 @@ async function chargerObservatoire() {
 
   } catch (erreur) {
     document.getElementById("hntStatut").textContent =
-      "Impossible de charger les statistiques. Réessayez plus tard.";
+      "Impossible de charger les statistiques.";
+  }
+}
+
+function dessinerGraphique(donnees) {
+  const canvas = document.getElementById("hntGraphique");
+  if (!canvas) return;
+
+  const largeur = canvas.clientWidth || 300;
+  const hauteur = 180;
+
+  canvas.width = largeur * 2;
+  canvas.height = hauteur * 2;
+
+  const ctx = canvas.getContext("2d");
+  ctx.scale(2, 2);
+
+  const points = (donnees || []).map(p => ({
+    date: p.dimensionValues[0].value,
+    valeur: Number(p.metricValues[0].value)
+  })).sort((a, b) => a.date.localeCompare(b.date));
+
+  ctx.clearRect(0, 0, largeur, hauteur);
+
+  if (points.length === 0) {
+    ctx.fillStyle = "#d6ad55";
+    ctx.fillText("Aucune donnée disponible", 10, 30);
+    return;
+  }
+
+  const marge = 30;
+  const max = Math.max(1, ...points.map(p => p.valeur));
+
+  ctx.strokeStyle = "#444";
+  ctx.lineWidth = 1;
+
+  for (let i = 0; i < 4; i++) {
+    const y = marge + i * 35;
+    ctx.beginPath();
+    ctx.moveTo(marge, y);
+    ctx.lineTo(largeur - 10, y);
+    ctx.stroke();
+  }
+
+  const positions = points.map((p, i) => ({
+    x: points.length === 1
+      ? largeur / 2
+      : marge + i * (largeur - marge - 20) / (points.length - 1),
+    y: hauteur - marge - (p.valeur / max) * (hauteur - 2 * marge),
+    ...p
+  }));
+
+  ctx.strokeStyle = "#d6ad55";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+
+  positions.forEach((p, i) => {
+    if (i === 0) ctx.moveTo(p.x, p.y);
+    else ctx.lineTo(p.x, p.y);
+  });
+
+  ctx.stroke();
+
+  positions.forEach(p => {
+    ctx.fillStyle = "#d6ad55";
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "white";
+    ctx.font = "11px Arial";
+    ctx.fillText(p.valeur, p.x - 5, p.y - 12);
+  });
+
+  ctx.fillStyle = "#d6ad55";
+  ctx.font = "10px Arial";
+  ctx.fillText(points[0].date, 5, hauteur - 5);
+
+  if (points.length > 1) {
+    ctx.fillText(
+      points[points.length - 1].date,
+      largeur - 75,
+      hauteur - 5
+    );
   }
 }
 
