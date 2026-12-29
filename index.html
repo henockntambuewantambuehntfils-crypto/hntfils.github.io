@@ -265,7 +265,7 @@ footer p {font-size:13px}
 <div class="card"><h3>Construction et immobilier</h3><p>Espace réservé aux projets architecturaux et immobiliers futurs.</p></div>
 </div>
 </section>
-
+  
 <section class="alt" id="actualites">
   <div class="section-head">
     <small>08 / INFORMATIONS</small>
@@ -274,30 +274,64 @@ footer p {font-size:13px}
 
   <div class="card">
     <h3>Bienvenue dans les actualités HNT FILS</h3>
-    <p>Les nouvelles annonces, informations et événements officiels seront publiés dans cet espace.</p>
-  </div>
 
-  <div class="card" style="margin-top:20px;border-left:3px solid #d6ad55;">
-    <span style="color:#d6ad55;font-size:11px;letter-spacing:2px;">
-      COMMUNIQUÉ OFFICIEL
-    </span>
-    <h3 style="margin-top:10px;">Titre du communiqué</h3>
-    <p style="font-size:12px;">Date de publication : À définir</p>
-    <hr style="border:0;border-top:1px solid #35302a;margin:15px 0;">
-    <p>Le contenu du communiqué sera affiché ici après sa publication.</p>
-    <hr style="border:0;border-top:1px solid #35302a;margin:15px 0;">
-    <p style="color:#d6ad55;font-weight:bold;">
-      HNT FILS — Communication officielle
+    <p>
+      Les nouvelles annonces, informations et événements officiels
+      seront publiés dans cet espace.
     </p>
-  </div>
-</section>
 
-<section class="alt" id="actualites">
-<div class="section-head"><small>08 / INFORMATIONS</small><h2>Actualités et annonces</h2></div>
-<div class="card">
-<h3>Bienvenue dans les actualités HNT FILS</h3>
-<p>Les nouvelles annonces, informations et événements officiels seront publiés dans cet espace.</p>
-</div>
+    <button
+      onclick="document.getElementById('hntCommunique').showModal()"
+      style="margin-top:18px;background:#d6ad55;color:#080808;
+      border:0;border-radius:7px;padding:12px 20px;
+      font-weight:bold;cursor:pointer;">
+      Voir le communiqué →
+    </button>
+  </div>
+
+  <dialog id="hntCommunique"
+    style="width:90%;max-width:600px;max-height:85vh;
+    overflow-y:auto;background:#151515;color:white;
+    border:1px solid #d6ad55;border-radius:12px;
+    padding:25px;margin:auto;">
+
+    <div style="text-align:center;">
+      <span style="color:#d6ad55;font-size:12px;
+      letter-spacing:2px;font-weight:bold;">
+        COMMUNIQUÉ OFFICIEL
+      </span>
+
+      <h2 style="font-size:25px;margin:18px 0;">
+        Titre du communiqué
+      </h2>
+
+      <p style="font-size:13px;color:#aaa;">
+        Date de publication : À définir
+      </p>
+
+      <hr style="border:0;border-top:1px solid #444;
+      margin:22px 0;">
+
+      <p style="line-height:1.9;text-align:left;">
+        Le contenu du communiqué sera affiché ici après sa publication.
+      </p>
+
+      <hr style="border:0;border-top:1px solid #444;
+      margin:22px 0;">
+
+      <p style="color:#d6ad55;font-weight:bold;">
+        HNT FILS — Communication officielle
+      </p>
+
+      <button
+        onclick="document.getElementById('hntCommunique').close()"
+        style="margin-top:25px;background:#d6ad55;
+        color:#080808;border:0;border-radius:7px;
+        padding:12px 25px;font-weight:bold;cursor:pointer;">
+        Fermer
+      </button>
+    </div>
+  </dialog>
 </section>
 
 
