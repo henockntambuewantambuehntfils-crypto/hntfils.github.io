@@ -282,8 +282,8 @@ function dessinerGraphique(donnees) {
   const canvas = document.getElementById("hntGraphique");
   if (!canvas) return;
 
-  const largeur = canvas.clientWidth || 300;
-  const hauteur = 180;
+  const largeur = Math.max(canvas.clientWidth, 300);
+  const hauteur = 220;
 
   canvas.width = largeur * 2;
   canvas.height = hauteur * 2;
@@ -300,30 +300,38 @@ function dessinerGraphique(donnees) {
 
   if (points.length === 0) {
     ctx.fillStyle = "#d6ad55";
-    ctx.fillText("Aucune donnée disponible", 10, 30);
+    ctx.fillText("Aucune donnée disponible", 15, 35);
     return;
   }
 
-  const marge = 30;
+  const marge = 40;
   const max = Math.max(1, ...points.map(p => p.valeur));
 
   ctx.strokeStyle = "#444";
   ctx.lineWidth = 1;
+  ctx.font = "11px Arial";
 
-  for (let i = 0; i < 4; i++) {
-    const y = marge + i * 35;
+  for (let i = 0; i <= 4; i++) {
+    const y = marge + i * 32;
     ctx.beginPath();
     ctx.moveTo(marge, y);
-    ctx.lineTo(largeur - 10, y);
+    ctx.lineTo(largeur - 15, y);
     ctx.stroke();
+
+    ctx.fillStyle = "#aaa";
+    ctx.fillText(
+      Math.round(max * (4 - i) / 4),
+      5,
+      y + 4
+    );
   }
 
   const positions = points.map((p, i) => ({
+    ...p,
     x: points.length === 1
       ? largeur / 2
       : marge + i * (largeur - marge - 20) / (points.length - 1),
-    y: hauteur - marge - (p.valeur / max) * (hauteur - 2 * marge),
-    ...p
+    y: hauteur - marge - (p.valeur / max) * 128
   }));
 
   ctx.strokeStyle = "#d6ad55";
@@ -344,23 +352,24 @@ function dessinerGraphique(donnees) {
     ctx.fill();
 
     ctx.fillStyle = "white";
-    ctx.font = "11px Arial";
+    ctx.font = "12px Arial";
     ctx.fillText(p.valeur, p.x - 5, p.y - 12);
   });
 
   ctx.fillStyle = "#d6ad55";
   ctx.font = "10px Arial";
-  ctx.fillText(points[0].date, 5, hauteur - 5);
+
+  ctx.fillText(points[0].date, 5, hauteur - 8);
 
   if (points.length > 1) {
     ctx.fillText(
       points[points.length - 1].date,
-      largeur - 75,
-      hauteur - 5
+      largeur - 85,
+      hauteur - 8
     );
   }
 }
-
+  
 chargerObservatoire();
 </script>
   
