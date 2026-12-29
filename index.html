@@ -191,6 +191,42 @@ footer p {font-size:13px}
   from { left: 0; transform: translateY(-15px); }
   to { left: 75%; transform: translateY(15px); }
 }
+  /* LUMIERE DOREE HNT FILS */
+.hnt-lumiere {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: 45px;
+  height: 45px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hnt-lumiere span {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffe6a0;
+  box-shadow:
+    0 0 8px #d6ad55,
+    0 0 20px #d6ad55,
+    0 0 40px rgba(214,173,85,0.8);
+  animation: lumiereHNT 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes lumiereHNT {
+  from {
+    opacity: 0.65;
+    box-shadow: 0 0 8px #d6ad55, 0 0 18px #d6ad55;
+  }
+  to {
+    opacity: 1;
+    box-shadow: 0 0 15px #ffe6a0, 0 0 35px #d6ad55, 0 0 55px rgba(214,173,85,0.7);
+  }
+}
 </style>
 </head>
 
@@ -233,6 +269,9 @@ footer p {font-size:13px}
   position:relative;
   overflow:hidden;
 ">
+  <div class="hnt-lumiere" aria-hidden="true">
+  <span></span>
+  </div>
 <div class="hnt-signatures">
   <span class="signature s1">HENOCK NTAMBUE HNT FILS</span>
   <span class="signature s2">HENOCK NTAMBUE HNT FILS</span>
