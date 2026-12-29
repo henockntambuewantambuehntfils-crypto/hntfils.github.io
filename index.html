@@ -121,6 +121,74 @@ footer p {font-size:13px}
   section {padding:55px 6%}
   .hero {padding:75px 7%}
 }
+  /* ANIMATIONS DES 8 SIGNATURES HNT FILS */
+.hnt-signatures {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.signature {
+  position: absolute;
+  color: white;
+  font-size: 9px;
+  font-style: italic;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.s1 { top: 5%; animation: droite 9s linear infinite alternate; }
+.s2 { top: 17%; animation: gauche 11s linear infinite alternate; }
+.s3 { left: 10%; animation: bas 8s linear infinite alternate; }
+.s4 { right: 10%; animation: haut 10s linear infinite alternate; }
+.s5 { top: 35%; animation: diagonal1 12s linear infinite alternate; }
+.s6 { top: 50%; animation: diagonal2 13s linear infinite alternate; }
+.s7 { top: 65%; left: 40%; animation: cercle 8s linear infinite; }
+.s8 { top: 80%; animation: vague 6s ease-in-out infinite alternate; }
+
+@keyframes droite {
+  from { left: 0; }
+  to { left: 75%; }
+}
+
+@keyframes gauche {
+  from { right: 0; }
+  to { right: 75%; }
+}
+
+@keyframes bas {
+  from { top: 0; }
+  to { top: 85%; }
+}
+
+@keyframes haut {
+  from { top: 85%; }
+  to { top: 0; }
+}
+
+@keyframes diagonal1 {
+  from { left: 0; top: 30%; }
+  to { left: 75%; top: 5%; }
+}
+
+@keyframes diagonal2 {
+  from { left: 75%; top: 50%; }
+  to { left: 0; top: 80%; }
+}
+
+@keyframes cercle {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(70px,-20px); }
+  50% { transform: translate(70px,20px); }
+  75% { transform: translate(-70px,20px); }
+  100% { transform: translate(0,0); }
+}
+
+@keyframes vague {
+  from { left: 0; transform: translateY(-15px); }
+  to { left: 75%; transform: translateY(15px); }
+}
 </style>
 </head>
 
@@ -161,7 +229,16 @@ footer p {font-size:13px}
   margin:35px auto;
   max-width:1200px;
 ">
-
+<div class="hnt-signatures">
+  <span class="signature s1">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s2">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s3">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s4">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s5">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s6">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s7">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s8">HENOCK NTAMBUE HNT FILS</span>
+</div>
   <div class="dashboard-header">
     <span>HNT FILS</span>
     <h2>Tableau de bord</h2>
