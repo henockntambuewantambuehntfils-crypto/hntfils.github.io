@@ -227,6 +227,70 @@ footer p {font-size:13px}
     box-shadow: 0 0 15px #ffe6a0, 0 0 35px #d6ad55, 0 0 55px rgba(214,173,85,0.7);
   }
 }
+  /* ESPACE FAMILIAL HNT FILS */
+.famille-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  background: #151515;
+  border: 1px solid #6e572b;
+  border-radius: 9px;
+}
+
+.famille-nom {
+  flex: 1;
+  min-width: 0;
+  color: white;
+  font-size: 14px;
+}
+
+.famille-nom small {
+  display: block;
+  color: #d6ad55;
+  margin-bottom: 4px;
+}
+
+.famille-nom strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.famille-photo {
+  width: 95px;
+  min-width: 95px;
+  height: 75px;
+  border: 1px solid #d6ad55;
+  border-radius: 8px;
+  background: #222;
+  color: #d6ad55;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .famille-ligne {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .famille-nom {
+    font-size: 13px;
+  }
+
+  .famille-nom strong {
+    font-size: 13px;
+  }
+
+  .famille-photo {
+    width: 85px;
+    min-width: 85px;
+    height: 70px;
+  }
+}
 </style>
 </head>
 
@@ -505,36 +569,126 @@ chargerObservatoire();
 <div class="card">  
 <h3>Qui suis-je ?</h3>  
 <p>Je suis Henock Ntambue, connu sous le nom HNT. Ce portail présente mon identité, mon parcours et mes ambitions personnelles et professionnelles.</p>  
-</div>  
-<div class="card">  
-<h3>Mes valeurs</h3>  
-<p>Excellence, discipline, responsabilité, créativité, respect et engagement dans la réalisation de mes objectifs.</p>  
-</div>  
-<div class="card">  
-<h3>Ma vision</h3>  
-<p>Construire progressivement un parcours professionnel solide et développer des initiatives utiles et durables.</p>  
-</div>  
-</div>  
-</section>  <section class="alt" id="carriere">  
-<div class="section-head"><small>02 / PARCOURS</small><h2>Carrière et formation</h2></div>  
-<div class="grid">  
-<div class="card">  
-<div class="number">01</div>  
-<h3>Formation académique</h3>  
-<p>Études en sciences pharmaceutiques. Cette rubrique accueillera le parcours académique et les formations.</p>  
-</div>  
-<div class="card">  
-<div class="number">02</div>  
-<h3>Compétences</h3>  
-<p>Connaissances scientifiques, informatique, communication, organisation et développement de projets.</p>  
-</div>  
-<div class="card">  
-<div class="number">03</div>  
-<h3>Objectifs professionnels</h3>  
-<p>Développer une carrière dans le domaine pharmaceutique, industriel et entrepreneurial.</p>  
-</div>  
-</div>  
-</section>  <section id="sciences">  
+</div>
+
+<div class="card">
+  <h3>Espace familial</h3>
+
+  <p>
+    Un espace consacré à la présentation de ma famille,
+    de mes parents et de mes petits frères et sœurs.
+  </p>
+
+  <button onclick="document.getElementById('hntFamille').showModal()">
+    DÉCOUVRIR MA FAMILLE →
+  </button>
+</div>
+</section>
+
+<!-- FENÊTRE FAMILIALE HNT FILS -->
+
+<dialog id="hntFamille" style="
+  width:92%;
+  max-width:650px;
+  max-height:85vh;
+  overflow-y:auto;
+  background:#101010;
+  color:white;
+  border:1px solid #d6ad55;
+  border-radius:14px;
+  padding:20px;
+  margin:auto;
+">
+  <div style="text-align:center;">
+    <span style="color:#d6ad55;">HNT FILS</span>
+    <h2 style="color:#d6ad55;">ESPACE FAMILIAL</h2>
+    <p>PRÉSENTATION DE MA FAMILLE</p>
+  </div>
+
+  <div id="listeFamille">
+
+    <div class="famille-ligne">
+      <div class="famille-nom">
+        <small>MON PÈRE</small>
+        <strong>NTAMBUE KABAMUSUE HENOCK</strong>
+      </div>
+      <button class="famille-photo">PHOTO À AJOUTER</button>
+    </div>
+
+    <div class="famille-ligne">
+      <div class="famille-nom">
+        <small>MA MÈRE</small>
+        <strong>KABONGOJI NGALULA MARTHE</strong>
+      </div>
+      <button class="famille-photo">PHOTO À AJOUTER</button>
+    </div>
+
+    <div class="famille-ligne">
+      <div class="famille-nom">
+        <small>AÎNÉ</small>
+        <strong>NTAMBUE WANTAMBUE HENOCK HNT FILS</strong>
+      </div>
+      <button class="famille-photo">PHOTO À AJOUTER</button>
+    </div>
+
+    <div class="famille-ligne">
+      <div class="famille-nom">
+        <small>PETITE SŒUR</small>
+        <strong>KAKUMBANYI NTAMBUE REBECCA</strong>
+      </div>
+      <button class="famille-photo">PHOTO À AJOUTER</button>
+    </div>
+
+    <div class="famille-ligne">
+      <div class="famille-nom">
+        <small>PETIT FRÈRE</small>
+        <strong>MUYAYA NTAMBUE JOSEPH</strong>
+      </div>
+      <button class="famille-photo">PHOTO À AJOUTER</button>
+    </div>
+
+    <div class="famille-ligne">
+      <div class="famille-nom">
+        <small>PETITE SŒUR</small>
+        <strong>KABENDI NTAMBUE MAMIE</strong>
+      </div>
+      <button class="famille-photo">PHOTO À AJOUTER</button>
+    </div>
+
+    <div class="famille-ligne">
+      <div class="famille-nom">
+        <small>PETIT FRÈRE</small>
+        <strong>MALANGU NTAMBUE WILLIAM</strong>
+      </div>
+      <button class="famille-photo">PHOTO À AJOUTER</button>
+    </div>
+
+    <div class="famille-ligne">
+      <div class="famille-nom">
+        <small>PETIT FRÈRE</small>
+        <strong>KADILU NTAMBUE JOËL</strong>
+      </div>
+      <button class="famille-photo">PHOTO À AJOUTER</button>
+    </div>
+
+    <div class="famille-ligne">
+      <div class="famille-nom">
+        <small>PETITE SŒUR CADETTE</small>
+        <strong>MERVEILLE MERVEILLE</strong>
+      </div>
+      <button class="famille-photo">PHOTO À AJOUTER</button>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:20px;">
+    <button onclick="document.getElementById('hntFamille').close()">
+      FERMER
+    </button>
+  </div>
+</dialog>
+
+<section id="sciences">
 <div class="section-head"><small>03 / SCIENCES</small><h2>Sciences pharmaceutiques</h2></div>  
 <div class="grid">  
 <div class="card"><h3>Pharmacie</h3><p>Présentation des connaissances et activités liées aux sciences pharmaceutiques.</p></div>  
