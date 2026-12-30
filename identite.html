@@ -1,1 +1,1481 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- GOOGLE ANALYTICS HNT FILS -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TC1VZTQ2SB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TC1VZTQ2SB');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portail officiel HNT FILS : identité, carrière, entreprises, investissements et projets de Henock Ntambue.">
+<meta name="author" content="Henock Ntambue - HNT FILS">
+<meta name="theme-color" content="#080808">
+<title>HNT FILS | Portail officiel</title>
+
+<style>
+:root {
+  --gold:#d6ad55;
+  --gold2:#f3d68b;
+  --black:#080808;
+  --panel:#151515;
+  --muted:#b9b9b9;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--black);
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.7;
+}
+a {color:inherit;text-decoration:none}
+header {
+  background:#101010;
+  border-bottom:1px solid #80652e;
+  padding:18px 6%;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo {font-size:25px;font-weight:bold;color:var(--gold)}
+nav {display:flex;flex-wrap:wrap;gap:15px}
+nav a {font-size:13px;color:#eee}
+nav a:hover {color:var(--gold)}
+.hero {
+  min-height:490px;
+  padding:100px 8%;
+  display:flex;
+  align-items:center;
+  background:linear-gradient(110deg,#080808 35%,#252016);
+}
+.hero-content {max-width:800px}
+.eyebrow {color:var(--gold);letter-spacing:4px;font-size:12px}
+h1 {font-size:clamp(38px,8vw,75px);line-height:1.1;margin:20px 0}
+.gold {color:var(--gold)}
+.hero p {color:#ddd;max-width:650px}
+.actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn {
+  display:inline-block;
+  padding:12px 21px;
+  border:1px solid var(--gold);
+  border-radius:5px;
+  color:var(--gold);
+  font-weight:bold;
+}
+.btn.primary {background:var(--gold);color:#111}
+section {padding:75px 7%;scroll-margin-top:90px}
+.section-head {margin-bottom:30px}
+.section-head small {color:var(--gold);letter-spacing:3px}
+h2 {font-size:32px;margin:8px 0;color:var(--gold)}
+h3 {color:var(--gold);margin-bottom:10px}
+p {color:#ccc}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid #35302a;
+  border-radius:9px;
+  padding:24px;
+}
+.card:hover {border-color:var(--gold)}
+.card p {font-size:14px}
+.number {font-size:25px;color:var(--gold);margin-bottom:8px}
+.alt {background:#101010}
+ul {padding-left:20px;color:#ccc}
+li {margin:8px 0}
+.gallery img {
+  width:100%;height:230px;object-fit:cover;
+  border-radius:8px;border:1px solid #50432b;
+}
+.search {
+  width:100%;padding:14px;background:#171717;
+  border:1px solid #78602e;color:white;border-radius:6px;
+  margin-bottom:22px;
+}
+.contact a {color:var(--gold);overflow-wrap:anywhere}
+footer {
+  padding:35px 7%;text-align:center;
+  background:#050505;border-top:1px solid #6d5528;
+}
+footer p {font-size:13px}
+@media(max-width:650px) {
+  header {padding:15px 5%}
+  .nav {display:block}
+  nav {margin-top:12px;gap:12px}
+  nav a {font-size:12px}
+  section {padding:55px 6%}
+  .hero {padding:75px 7%}
+}
+  /* ANIMATIONS DES 8 SIGNATURES HNT FILS */
+.hnt-signatures {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  overflow: hidden;
+  margin: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.signature {
+  position: absolute;
+  color: white;
+  font-size: 9px;
+  font-style: italic;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.s1 { top: 5%; animation: droite 9s linear infinite alternate; }
+.s2 { top: 17%; animation: gauche 11s linear infinite alternate; }
+.s3 { left: 10%; animation: bas 8s linear infinite alternate; }
+.s4 { right: 10%; animation: haut 10s linear infinite alternate; }
+.s5 { top: 35%; animation: diagonal1 12s linear infinite alternate; }
+.s6 { top: 50%; animation: diagonal2 13s linear infinite alternate; }
+.s7 { top: 65%; left: 40%; animation: cercle 8s linear infinite; }
+.s8 { top: 80%; animation: vague 6s ease-in-out infinite alternate; }
+
+@keyframes droite {
+  from { left: 0; }
+  to { left: 75%; }
+}
+
+@keyframes gauche {
+  from { right: 0; }
+  to { right: 75%; }
+}
+
+@keyframes bas {
+  from { top: 0; }
+  to { top: 85%; }
+}
+
+@keyframes haut {
+  from { top: 85%; }
+  to { top: 0; }
+}
+
+@keyframes diagonal1 {
+  from { left: 0; top: 30%; }
+  to { left: 75%; top: 5%; }
+}
+
+@keyframes diagonal2 {
+  from { left: 75%; top: 50%; }
+  to { left: 0; top: 80%; }
+}
+
+@keyframes cercle {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(70px,-20px); }
+  50% { transform: translate(70px,20px); }
+  75% { transform: translate(-70px,20px); }
+  100% { transform: translate(0,0); }
+}
+
+@keyframes vague {
+  from { left: 0; transform: translateY(-15px); }
+  to { left: 75%; transform: translateY(15px); }
+}
+  /* LUMIERE DOREE HNT FILS */
+.hnt-lumiere {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: 45px;
+  height: 45px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hnt-lumiere span {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffe6a0;
+  box-shadow:
+    0 0 8px #d6ad55,
+    0 0 20px #d6ad55,
+    0 0 40px rgba(214,173,85,0.8);
+  animation: lumiereHNT 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes lumiereHNT {
+  from {
+    opacity: 0.65;
+    box-shadow: 0 0 8px #d6ad55, 0 0 18px #d6ad55;
+  }
+  to {
+    opacity: 1;
+    box-shadow: 0 0 15px #ffe6a0, 0 0 35px #d6ad55, 0 0 55px rgba(214,173,85,0.7);
+  }
+}
+  /* ESPACE FAMILIAL HNT FILS */
+.famille-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  background: #151515;
+  border: 1px solid #6e572b;
+  border-radius: 9px;
+}
+
+.famille-nom {
+  flex: 1;
+  min-width: 0;
+  color: white;
+  font-size: 14px;
+}
+
+.famille-nom small {
+  display: block;
+  color: #d6ad55;
+  margin-bottom: 4px;
+}
+
+.famille-nom strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.famille-photo {
+  width: 95px;
+  min-width: 95px;
+  height: 75px;
+  border: 1px solid #d6ad55;
+  border-radius: 8px;
+  background: #222;
+  color: #d6ad55;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .famille-ligne {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .famille-nom {
+    font-size: 13px;
+  }
+
+  .famille-nom strong {
+    font-size: 13px;
+  }
+
+  .famille-photo {
+    width: 85px;
+    min-width: 85px;
+    height: 70px;
+  }
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="#accueil">HNT FILS</a>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#identite">Identité</a>
+<a href="#carriere">Carrière</a>
+<a href="#sciences">Pharmacie</a>
+<a href="#entreprises">Entreprises</a>
+<a href="#projets">Projets</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+<div class="hero-content">
+<div class="eyebrow">PORTAIL OFFICIEL</div>
+<h1>HENOCK<br><span class="gold">NTAMBUE</span></h1>
+<h3>HNT FILS</h3>
+<p>Identité, carrière, entreprises, investissements et innovation. Découvrez un parcours, une vision et des ambitions tournés vers l'avenir.</p>
+<div class="actions">
+<a class="btn primary" href="#identite">Découvrir mon univers</a>
+<a class="btn" href="#contact">Me contacter</a>
+</div>
+</div>
+</section>
+<section id="hnt-dashboard" style="
+  background:#101010;
+  border:1px solid #d6ad55;
+  border-radius:12px;
+  padding:35px 25px;
+  margin:35px auto;
+  max-width:1200px;
+  position:relative;
+  overflow:hidden;
+">
+  <div class="hnt-lumiere" aria-hidden="true">
+  <span></span>
+  </div>
+<div class="hnt-signatures">
+  <span class="signature s1">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s2">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s3">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s4">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s5">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s6">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s7">HENOCK NTAMBUE HNT FILS</span>
+  <span class="signature s8">HENOCK NTAMBUE HNT FILS</span>
+</div>
+  <div class="dashboard-header">
+    <span>HNT FILS</span>
+    <h2>Tableau de bord</h2>
+    <p>Bienvenue dans votre espace de pilotage.</p>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="dashboard-card">
+      <h3>Identité</h3>
+      <p>Henock Ntambue</p>
+      <span>Profil personnel</span>
+    </div>
+
+    <div class="dashboard-card"
+         onclick="document.getElementById('hntObservatoire').showModal()"
+         style="cursor:pointer;">
+      <h3>Observatoire numérique</h3>
+      <p>Audience HNT FILS</p>
+      <span>Statistiques et rayonnement →</span>
+    </div>
+
+  </div>
+
+</section>
+  <dialog id="hntObservatoire"
+style="width:90%;max-width:850px;max-height:85vh;
+overflow-y:auto;background:#101010;color:white;
+border:1px solid #d6ad55;border-radius:12px;
+padding:25px;margin:auto;">
+
+<div style="text-align:center;">
+<span style="color:#d6ad55;">HNT FILS</span>
+<h2 style="color:#d6ad55;">OBSERVATOIRE NUMÉRIQUE</h2>
+<p>TABLEAU DE BORD STATISTIQUE</p>
+<p id="hntDate">Chargement...</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Visiteurs</h3>
+<p id="hntVisiteurs">Chargement...</p>
+</div>
+
+<div class="card">
+<h3>Consultations</h3>
+<p id="hntConsultations">Chargement...</p>
+</div>
+
+<div class="card">
+<h3>Pays visiteurs</h3>
+<div id="hntPays">Chargement...</div>
+</div>
+
+<div class="card">
+<h3>Pages populaires</h3>
+<div id="hntPages">Chargement...</div>
+</div>
+
+</div>
+
+<div class="card" style="margin-top:20px;">
+<h3>ÉVOLUTION DE L'AUDIENCE</h3>
+<div style="width:100%;overflow-x:auto;">
+  <canvas id="hntGraphique" height="180"
+  style="width:100%;min-width:300px;"></canvas>
+</div>
+
+<p id="hntStatut" style="text-align:center;color:#d6ad55;">
+Connexion aux statistiques...
+</p>
+
+<div style="text-align:center;">
+<button onclick="document.getElementById('hntObservatoire').close()">
+Fermer
+</button>
+</div>
+
+</dialog>
+
+<script>
+async function chargerObservatoire() {
+  const url = "https://script.google.com/macros/s/AKfycbyDy9peE1VxiYtkACFQiKLZQqXu6z3hdWxbqfXXlaHyiM-lfL2Rm6kb0039opJ2sc0R/exec";
+
+  try {
+    const reponse = await fetch(url);
+    const data = await reponse.json();
+
+    document.getElementById("hntVisiteurs").textContent = data.visiteurs;
+    document.getElementById("hntConsultations").textContent = data.consultations;
+
+    document.getElementById("hntPays").innerHTML =
+      data.pays.map(p => "<p>" +
+      p.dimensionValues[0].value + " : " +
+      p.metricValues[0].value + "</p>").join("");
+
+    document.getElementById("hntPages").innerHTML =
+      data.pages.map(p => "<p>" +
+      p.dimensionValues[0].value + " : " +
+      p.metricValues[0].value + "</p>").join("");
+
+    dessinerGraphique(data.evolution);
+
+    document.getElementById("hntDate").textContent =
+      "Période : 30 derniers jours";
+
+    document.getElementById("hntStatut").textContent =
+      "Données réelles Google Analytics";
+
+  } catch (erreur) {
+    document.getElementById("hntStatut").textContent =
+      "Impossible de charger les statistiques.";
+  }
+}
+
+function dessinerGraphique(donnees) {
+  const canvas = document.getElementById("hntGraphique");
+  if (!canvas) return;
+
+  const largeur = Math.max(canvas.clientWidth, 300);
+  const hauteur = 220;
+
+  canvas.width = largeur * 2;
+  canvas.height = hauteur * 2;
+
+  const ctx = canvas.getContext("2d");
+  ctx.scale(2, 2);
+
+  const points = (donnees || []).map(p => ({
+    date: p.dimensionValues[0].value,
+    valeur: Number(p.metricValues[0].value)
+  })).sort((a, b) => a.date.localeCompare(b.date));
+
+  ctx.clearRect(0, 0, largeur, hauteur);
+
+  if (points.length === 0) {
+    ctx.fillStyle = "#d6ad55";
+    ctx.fillText("Aucune donnée disponible", 15, 35);
+    return;
+  }
+
+  const marge = 40;
+  const max = Math.max(1, ...points.map(p => p.valeur));
+
+  ctx.strokeStyle = "#444";
+  ctx.lineWidth = 1;
+  ctx.font = "11px Arial";
+
+  for (let i = 0; i <= 4; i++) {
+    const y = marge + i * 32;
+    ctx.beginPath();
+    ctx.moveTo(marge, y);
+    ctx.lineTo(largeur - 15, y);
+    ctx.stroke();
+
+    ctx.fillStyle = "#aaa";
+    ctx.fillText(
+      Math.round(max * (4 - i) / 4),
+      5,
+      y + 4
+    );
+  }
+
+  const positions = points.map((p, i) => ({
+    ...p,
+    x: points.length === 1
+      ? largeur / 2
+      : marge + i * (largeur - marge - 20) / (points.length - 1),
+    y: hauteur - marge - (p.valeur / max) * 128
+  }));
+
+  ctx.strokeStyle = "#d6ad55";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+
+  positions.forEach((p, i) => {
+    if (i === 0) ctx.moveTo(p.x, p.y);
+    else ctx.lineTo(p.x, p.y);
+  });
+
+  ctx.stroke();
+
+  positions.forEach(p => {
+    ctx.fillStyle = "#d6ad55";
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "white";
+    ctx.font = "12px Arial";
+    ctx.fillText(p.valeur, p.x - 5, p.y - 12);
+  });
+
+  ctx.fillStyle = "#d6ad55";
+  ctx.font = "10px Arial";
+
+  const dateDebut = points[0].date;
+const dateFormatee = dateDebut.slice(6, 8) + "/" +
+                     dateDebut.slice(4, 6) + "/" +
+                     dateDebut.slice(0, 4);
+
+ctx.fillText(dateFormatee, 5, hauteur - 8);
+  if (points.length > 1) {
+  const derniereDate = points[points.length - 1].date;
+
+  const dateFin = derniereDate.slice(6, 8) + "/" +
+                  derniereDate.slice(4, 6) + "/" +
+                  derniereDate.slice(0, 4);
+
+    ctx.fillText(dateFin, largeur - 85, hauteur - 8);
+}
+}
+
+chargerObservatoire();
+</script>
+  
+<section id="identite">  
+<div class="section-head"><small>01 / IDENTITÉ</small><h2>Identité personnelle</h2></div>  
+<div class="grid">  
+<div class="card">  
+<h3>Qui suis-je ?</h3>  
+<p>Je suis Henock Ntambue, connu sous le nom HNT. Ce portail présente mon identité, mon parcours et mes ambitions personnelles et professionnelles.</p>  
+</div>
+
+<div class="card">
+  <h3>Espace familial</h3>
+
+  <p>
+    Un espace consacré à la présentation de ma famille,
+    de mes parents et de mes petits frères et sœurs.
+  </p>
+
+  <button onclick="document.getElementById('hntFamille').showModal()">
+    DÉCOUVRIR MA FAMILLE →
+  </button>
+</div>
+</section>
+
+<!-- FENÊTRE FAMILIALE HNT FILS -->
+
+<dialog id="hntFamille" style="
+  width:92%;
+  max-width:650px;
+  max-height:85vh;
+  overflow-y:auto;
+  background:#101010;
+  color:white;
+  border:1px solid #d6ad55;
+  border-radius:14px;
+  padding:20px;
+  margin:auto;
+">
+  <div style="text-align:center;">
+    <span style="color:#d6ad55;">HNT FILS</span>
+    <h2 style="color:#d6ad55;">ESPACE FAMILIAL</h2>
+    <p>PRÉSENTATION DE MA FAMILLE</p>
+  </div>
+
+  <div id="listeFamille">
+
+    <div class="famille-ligne">
+      <div class="famille-nom">
+        <small>MON PÈRE</small>
+        <strong>NTAMBUE KABAMUSUE HENOCK</strong>
+      </div>
+     <button class="famille-photo" 
+       onclick="ouvrirPhotoFamille('photo-pere')">
+  <img src="images/PAPA.jpg" alt="Photo de mon père"
+       style="width:100%;height:100%;object-fit:cover;border-radius:7px;">
+     </button> 
+    </div>
+    
+<div class="famille-ligne">
+  <div class="famille-nom">
+    <small>MA MÈRE</small>
+    <strong>KABONGOJI NGALULA MARTHE</strong>
+  </div>
+  <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-mere')">
+    <img src="images/mère.jpg" alt="Photo de ma mère"
+         style="width:100%;height:100%;object-fit:cover;border-radius:7px;">
+  </button>
+</div>
+    
+    <div class="famille-ligne">
+  <div class="famille-nom">
+    <small>AÎNÉ</small>
+    <strong>NTAMBUE WANTAMBUE HENOCK HNT FILS</strong>
+  </div>
+  <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-hnt')">
+    <img src="images/Henock fils.jpg" alt="Photo de Henock Ntambue"
+         style="width:100%;height:100%;object-fit:cover;border-radius:7px;">
+  </button>
+</div>
+
+    <div class="famille-ligne">
+  <div class="famille-nom">
+    <small>PETITE SŒUR</small>
+    <strong>KAKUMBANYI NTAMBUE REBECCA</strong>
+  </div>
+  <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-rebecca')">
+    <img src="images/Rebecca.jpg" alt="Photo de Rebecca"
+         style="width:100%;height:100%;object-fit:cover;border-radius:7px;">
+  </button>
+</div>
+
+    <div class="famille-ligne">
+  <div class="famille-nom">
+    <small>PETIT FRÈRE</small>
+    <strong>MUYAYA NTAMBUE JOSEPH</strong>
+  </div>
+  <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-joseph')">
+    <img src="images/Joseph.jpg" alt="Photo de Joseph"
+         style="width:100%;height:100%;object-fit:cover;border-radius:7px;">
+  </button>
+</div>
+
+<div class="famille-ligne">
+  <div class="famille-nom">
+    <small>PETITE SŒUR</small>
+    <strong>KABENDI NTAMBUE MAMIE</strong>
+  </div>
+  <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-mamie')">
+    <img src="images/mamie.jpg" alt="Photo de Mamie"
+         style="width:100%;height:100%;object-fit:cover;border-radius:7px;">
+  </button>
+</div>
+
+<div class="famille-ligne">
+  <div class="famille-nom">
+    <small>PETIT FRÈRE</small>
+    <strong>MALANGU NTAMBUE WILLIAM</strong>
+  </div>
+  <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-william')">
+    <img src="images/William.jpg" alt="Photo de William"
+         style="width:100%;height:100%;object-fit:cover;border-radius:7px;">
+  </button>
+</div>
+
+<div class="famille-ligne">
+  <div class="famille-nom">
+    <small>PETIT FRÈRE</small>
+    <strong>KADILU NTAMBUE JOËL</strong>
+  </div>
+  <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-joel')">
+    <img src="images/Joël.jpg" alt="Photo de Joël"
+         style="width:100%;height:100%;object-fit:cover;border-radius:7px;">
+  </button>
+</div>
+
+<div class="famille-ligne">
+  <div class="famille-nom">
+    <small>PETITE SŒUR CADETTE</small>
+    <strong>MERVEILLE MERVEILLE</strong>
+  </div>
+  <button class="famille-photo" onclick="ouvrirPhotoFamille('photo-merveille')">
+    <img src="images/merveille.jpg" alt="Photo de Merveille"
+         style="width:100%;height:100%;object-fit:cover;border-radius:7px;">
+  </button>
+</div>
+  </div>
+  <div style="text-align:center;margin-top:20px;">
+    <button onclick="document.getElementById('hntFamille').close()">
+      FERMER
+    </button>
+  </div>
+</dialog>
+  <!-- FENÊTRE AGRANDISSEMENT PHOTO FAMILIALE -->
+<dialog id="hntPhotoFamille" style="
+  width:90%;
+  max-width:500px;
+  background:#101010;
+  color:white;
+  border:1px solid #d6ad55;
+  border-radius:14px;
+  padding:15px;
+  margin:auto;
+  text-align:center;
+">
+  <h3 style="color:#d6ad55;">HNT FILS — ESPACE FAMILIAL</h3>
+
+  <img id="imageFamilleAgrandie"
+       src=""
+       alt="Photo familiale"
+       style="
+         width:100%;
+         max-height:65vh;
+         object-fit:contain;
+         border-radius:10px;
+       ">
+
+  <button onclick="document.getElementById('hntPhotoFamille').close()">
+    FERMER
+  </button>
+</dialog>
+<script>
+  
+function ouvrirPhotoFamille(nomPhoto) {
+  const image = document.getElementById("imageFamilleAgrandie");
+
+  const photos = {
+    "photo-pere": "PAPA.jpg",
+    "photo-mere": "mère.jpg",
+    "photo-hnt": "Henock fils.jpg",
+    "photo-rebecca": "Rebecca.jpg",
+    "photo-joseph": "Joseph.jpg",
+    "photo-mamie": "mamie.jpg",
+    "photo-william": "William.jpg",
+    "photo-joel": "Joël.jpg",
+    "photo-merveille": "merveille.jpg"
+  };
+
+  image.src = "images/" + photos[nomPhoto];
+
+  document.getElementById("hntPhotoFamille").showModal();
+}
+</script>
+
+<section id="sciences">
+<div class="section-head"><small>03 / SCIENCES</small><h2>Sciences pharmaceutiques</h2></div>  
+<div class="grid">  
+<div class="card"><h3>Pharmacie</h3><p>Présentation des connaissances et activités liées aux sciences pharmaceutiques.</p></div>  
+<div class="card"><h3>Science galénique</h3><p>Intérêt pour la formulation, la préparation et les formes pharmaceutiques.</p></div>  
+<div class="card"><h3>Industrie pharmaceutique</h3><p>Ambitions dans la fabrication, la qualité, la recherche et l'innovation pharmaceutiques.</p></div>  
+</div>  
+</section>  <section class="alt" id="entreprises">  
+<div class="section-head"><small>04 / ENTREPRENEURIAT</small><h2>Entreprises et activités</h2></div>  
+<div class="grid">  
+<div class="card"><h3>Groupe HNT FILS</h3><p>Présentation générale de la vision entrepreneuriale et des futures activités du groupe.</p></div>  
+<div class="card"><h3>Commerce et services</h3><p>Espace destiné à présenter les activités commerciales et les services développés.</p></div>  
+<div class="card"><h3>Développement</h3><p>Présentation des sociétés, partenaires et nouvelles initiatives lorsqu'elles seront établies.</p></div>  
+</div>  
+</section>  <section id="investissements">  
+<div class="section-head"><small>05 / FINANCE</small><h2>Investissements</h2></div>  
+<div class="grid">  
+<div class="card">  
+<h3>HNT INVEST</h3>  
+<p>Projet entrepreneurial consacré au commerce, aux initiatives économiques et au développement des activités d'investissement.</p>  
+</div>  
+<div class="card">  
+<h3>Vision économique</h3>  
+<p>Développer des projets structurés, responsables et durables.</p>  
+</div>  
+</div>  
+</section>  <section class="alt" id="projets">  
+<div class="section-head"><small>06 / INNOVATION</small><h2>Projets et innovation</h2></div>  
+<div class="grid">  
+<div class="card"><h3>Technologie</h3><p>Projets numériques, plateformes et solutions technologiques.</p></div>  
+<div class="card"><h3>Innovation</h3><p>Recherche de nouvelles idées et développement de solutions pratiques.</p></div>  
+<div class="card"><h3>Construction et immobilier</h3><p>Espace réservé aux projets architecturaux et immobiliers futurs.</p></div>  
+</div>  
+</section>
+  
+<section class="alt" id="actualites">
+  <div class="section-head">
+    <small>08 / INFORMATIONS</small>
+    <h2>Actualités et annonces</h2>
+  </div>
+
+  <div class="card">
+    <h3>Bienvenue dans les actualités HNT FILS</h3>
+
+    <p>
+      Les nouvelles annonces, informations et événements officiels
+      seront publiés dans cet espace.
+    </p>
+
+    <button
+      onclick="document.getElementById('hntCommunique').showModal()"
+      style="margin-top:18px;background:#d6ad55;color:#080808;
+      border:0;border-radius:7px;padding:12px 20px;
+      font-weight:bold;cursor:pointer;">
+      Voir le communiqué →
+    </button>
+  </div>
+
+  <dialog id="hntCommunique"
+    style="width:90%;max-width:600px;max-height:85vh;
+    overflow-y:auto;background:#151515;color:white;
+    border:1px solid #d6ad55;border-radius:12px;
+    padding:25px;margin:auto;">
+
+    <div style="text-align:center;">
+      <span style="color:#d6ad55;font-size:12px;
+      letter-spacing:2px;font-weight:bold;">
+        COMMUNIQUÉ OFFICIEL
+      </span>
+
+      <h2 style="font-size:25px;margin:18px 0;">
+        OUVERTURE OFFICIELLE DU SITE INTERNET HNT FILS
+      </h2>
+
+      <p style="font-size:13px;color:#aaa;">
+        Date de publication : 29 DÉCEMBRE 2026
+      </p>
+
+      <hr style="border:0;border-top:1px solid #444;
+      margin:22px 0;">
+
+      <p style="line-height:1.9;text-align:left;">
+        HNT FILS informe le public de l'ouverture officielle de son site internet.
+
+Cette plateforme a été créée pour présenter l'identité, le parcours, les activités, les entreprises, les investissements et les différents projets associés à HNT FILS.
+
+Elle constitue également un espace d'information, de publication et de communication avec le public et les partenaires.
+
+Nous invitons chacun à découvrir notre plateforme et à suivre progressivement nos actualités, publications et réalisations.
+
+Merci à toutes les personnes qui accordent leur confiance et leur intérêt à HNT FILS.
+      </p>
+
+      <hr style="border:0;border-top:1px solid #444;
+      margin:22px 0;">
+
+      <p style="color:#d6ad55;font-weight:bold;">
+        HNT FILS — Communication officielle
+      </p>
+
+      <button
+        onclick="document.getElementById('hntCommunique').close()"
+        style="margin-top:25px;background:#d6ad55;
+        color:#080808;border:0;border-radius:7px;
+        padding:12px 25px;font-weight:bold;cursor:pointer;">
+        Fermer
+      </button>
+    </div>
+  </dialog>
+</section>
+
+
+<section id="publications">
+
+  <div class="section-head">
+    <small>09 / CONNAISSANCES</small>
+    <h2>Publications et articles</h2>
+    <p>Un espace consacré au savoir, à la réflexion et au partage des connaissances.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Articles</h3>
+      <p>Réflexions et contenus professionnels.</p>
+      <hr>
+      <h4>Nos publications</h4>
+      <p>Analyses, réflexions personnelles et expériences professionnelles.</p>
+      <p>Articles sur le développement, la formation et l'avenir.</p>
+      <span>Publications HNT FILS</span>
+    </div>
+    
+<div class="card hnt-library">
+  <div class="library-heading">
+    <div>
+      <span class="library-label">HNT FILS — RESSOURCES</span>
+      <h3>Bibliothèque</h3>
+      <p>Documents et publications officielles.</p>
+    </div>
+    <span class="library-icon">▤</span>
+  </div>
+
+  <button class="library-open"
+    onclick="document.getElementById('hntLibraryWindow').showModal()">
+    Explorer la bibliothèque →
+  </button>
+</div>
+
+<dialog id="hntLibraryWindow" class="library-window">
+  <div class="library-top">
+    <div>
+      <span class="library-label">HNT FILS</span>
+      <h2>Bibliothèque documentaire</h2>
+      <p>Consultez nos ressources.</p>
+    </div>
+    <button class="library-close"
+      onclick="document.getElementById('hntLibraryWindow').close()">
+      ✕
+    </button>
+  </div>
+
+  <div class="library-list">
+
+    <div class="library-book">
+      <span class="book-number">01</span>
+      <div class="book-info">
+        <h4>Comment devenir pharmacien</h4>
+        <p>Formation et métier de pharmacien</p>
+      </div>
+      <a href="COMMENT_DEVENIR_PHARMACIEN_APERCU.pdf"
+         target="_blank" class="book-read">Lire</a>
+      <span class="book-wait">Télécharger</span>
+    </div>
+
+    <div class="library-book">
+      <span class="book-number">02</span>
+      <div class="book-info">
+        <h4>Chimie générale</h4>
+        <p>Questions et supports académiques</p>
+      </div>
+      <span class="book-wait">Bientôt</span>
+    </div>
+
+    <div class="library-book">
+      <span class="book-number">03</span>
+      <div class="book-info">
+        <h4>Intelligence artificielle</h4>
+        <p>Travaux pratiques et connaissances en IA</p>
+      </div>
+      <span class="book-wait">Bientôt</span>
+    </div>
+
+  </div>
+
+  <div class="library-footer">
+    <p>HNT FILS — Bibliothèque officielle</p>
+    <button onclick="document.getElementById('hntLibraryWindow').close()">
+      Fermer
+    </button>
+  </div>
+</dialog> 
+
+<style>
+.hnt-library {
+  padding: 16px !important;
+  border: 1px solid #b8944a;
+  border-radius: 12px;
+}
+.library-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.library-label {
+  color:#d6ad55;
+  font-size:10px;
+  letter-spacing:2px;
+}
+.library-heading h3 {
+  margin:7px 0;
+}
+.library-heading p {
+  margin:0 0 14px;
+  font-size:13px;
+}
+.library-icon {
+  font-size:30px;
+  color:#d6ad55;
+}
+.library-open {
+  width:100%;
+  padding:11px;
+  border:0;
+  border-radius:7px;
+  background:#d6ad55;
+  color:#080808;
+  font-weight:bold;
+  cursor:pointer;
+}
+.library-window {
+  width:90%;
+  max-width:560px;
+  max-height:85vh;
+  overflow-y:auto;
+  background:#101010;
+  color:#fff;
+  border:1px solid #b8944a;
+  border-radius:13px;
+  padding:18px;
+}
+.library-window::backdrop {
+  background:rgba(0,0,0,.85);
+}
+.library-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+.library-top h2 {
+  font-size:20px;
+  margin:8px 0;
+}
+.library-top p {
+  color:#aaa;
+  font-size:13px;
+}
+.library-close {
+  background:#292929;
+  color:white;
+  border:0;
+  border-radius:6px;
+  padding:8px 11px;
+}
+.library-book {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 0;
+  border-top:1px solid #333;
+}
+.book-number {
+  color:#d6ad55;
+  font-weight:bold;
+}
+.book-info {
+  flex:1;
+  min-width:0;
+}
+.book-info h4 {
+  font-size:13px;
+  margin:0 0 5px;
+}
+.book-info p {
+  font-size:11px;
+  color:#aaa;
+  margin:0;
+}
+.book-read,.book-wait {
+  font-size:11px;
+  white-space:nowrap;
+}
+.book-read {
+  color:#d6ad55;
+  text-decoration:none;
+  font-weight:bold;
+}
+.book-wait {
+  color:#999;
+}
+.library-footer {
+  border-top:1px solid #333;
+  padding-top:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.library-footer p {
+  color:#aaa;
+  font-size:10px;
+}
+.library-footer button {
+  background:#d6ad55;
+  color:#080808;
+  border:0;
+  border-radius:6px;
+  padding:8px 12px;
+}
+</style>
+</section>
+
+<section class="alt" id="galerie">
+<div class="section-head"><small>10 / MÉDIAS</small><h2>Galerie multimédia</h2></div>
+<div class="grid gallery">
+<img src="IMG_20250929_114559_228~2.jpg" alt="Galerie HNT FILS 1">
+<img src="Main@1x.png" alt="Galerie HNT FILS 2">
+<img src="Screenshot_20261118-010110.jpg" alt="Galerie HNT FILS 3">
+<img src="file_0000000014cc820bb0ea6665ae1c654c.png" alt="Galerie HNT FILS 4">
+<img src="file_0000000060f082119cd943c6f335ddef~2.jpg" alt="Galerie HNT FILS 5">
+<img src="file_000000008e20820bb31b01dd490f2f4b.png" alt="Galerie HNT FILS 6">
+</div>
+</section>
+
+<section id="partenariats">
+<div class="section-head"><small>11 / COLLABORATION</small><h2>Partenariats</h2></div>
+<div class="card">
+<h3>Construisons ensemble</h3>
+<p>Un espace dédié aux propositions de collaboration, aux partenariats professionnels et aux initiatives communes.</p>
+<a class="btn" href="#contact">Proposer une collaboration</a>
+</div>
+</section>
+
+<section class="alt" id="recherche">
+<div class="section-head"><small>12 / EXPLORATION</small><h2>Rechercher dans le portail</h2></div>
+<input class="search" id="siteSearch" type="search" placeholder="Rechercher une rubrique...">
+<div id="searchResults"></div>
+</section>
+
+<section id="contact">
+<div class="section-head"><small>13 / CONTACT</small><h2>Restons en contact</h2></div>
+<div class="grid">
+<div class="card contact">
+<h3>Coordonnées officielles</h3>
+<p>E-mail : <a href="mailto:henockntambuewantambuehntfils@gmail.com">henockntambuewantambuehntfils@gmail.com</a></p>
+<p>WhatsApp : <a href="https://wa.me/243980846550" target="_blank">+243 980 846 550</a></p>
+</div>
+<div class="card">
+<h3>Réseaux sociaux</h3>
+<p>Facebook : Henock Ntambue HNT Fils</p>
+<p>TikTok : Henock Ntambue HNT Fils</p>
+<p>X : Henock Ntambue HNT Fils</p>
+<p>Instagram : Henock Ntambue HNT Fils</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<h3>HNT FILS</h3>
+<p>Henock Ntambue — Portail officiel</p>
+<p>Identité • Carrière • Entreprises • Projets</p>
+<p>© <span id="year"></span> HNT FILS. Tous droits réservés.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const searchInput = document.getElementById("siteSearch");
+const searchResults = document.getElementById("searchResults");
+const sections = [...document.querySelectorAll("main section")];
+
+searchInput.addEventListener("input", function() {
+  const query = this.value.toLowerCase().trim();
+  searchResults.innerHTML = "";
+  if (!query) return;
+
+  const matches = sections.filter(section =>
+    section.innerText.toLowerCase().includes(query)
+  );
+
+  if (!matches.length) {
+    searchResults.textContent = "Aucun résultat trouvé.";
+    return;
+  }
+
+  matches.forEach(section => {
+    const link = document.createElement("a");
+    link.className = "card";
+    link.style.display = "block";
+    link.style.marginBottom = "10px";
+    link.href = "#" + section.id;
+    link.textContent = section.querySelector("h2")?.innerText || "Rubrique";
+    searchResults.appendChild(link);
+  });
+});
+  </script>
+  <!-- HNT AI -->
+<style>
+#hnt-ai-button {
+  position:fixed;
+  bottom:20px;
+  right:18px;
+  background:#d6ad55;
+  color:#080808;
+  border:0;
+  border-radius:30px;
+  padding:14px 21px;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:9999;
+  box-shadow:0 4px 18px #000;
+}
+
+#hnt-ai-chat {
+  display:none;
+  position:fixed;
+  bottom:80px;
+  right:15px;
+  width:350px;
+  max-width:calc(100vw - 30px);
+  height:480px;
+  background:#080808;
+  border:1px solid #d6ad55;
+  border-radius:16px;
+  z-index:9999;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+}
+
+#hnt-ai-chat header {
+  background:#151515;
+  color:#d6ad55;
+  padding:15px;
+  border-bottom:1px solid #554522;
+  font-weight:bold;
+}
+
+#hnt-ai-messages {
+  height:355px;
+  overflow-y:auto;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.hnt-message {
+  max-width:82%;
+  padding:10px 13px;
+  border-radius:15px;
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.hnt-user {
+  align-self:flex-end;
+  background:#d6ad55;
+  color:#111;
+  border-bottom-right-radius:3px;
+}
+
+.hnt-bot {
+  align-self:flex-start;
+  background:#252525;
+  color:white;
+  border:1px solid #383838;
+  border-bottom-left-radius:3px;
+}
+
+.hnt-time {
+  display:block;
+  text-align:right;
+  font-size:10px;
+  opacity:.65;
+  margin-top:4px;
+}
+
+#hnt-ai-chat .hnt-input-area {
+  display:flex;
+  gap:7px;
+  padding:10px;
+  background:#151515;
+}
+
+#hnt-ai-input {
+  flex:1;
+  min-width:0;
+  padding:11px;
+  border:1px solid #555;
+  border-radius:20px;
+  background:#222;
+  color:white;
+  outline:none;
+}
+  
+#hnt-ai-send {
+  width:42px;
+  border:0;
+  border-radius:50%;
+  background:#d6ad55;
+  color:#111;
+  font-size:18px;
+  font-weight:bold;
+}
+  </style>
+  <button id="hnt-ai-button" onclick="hntToggleAI()">✦ HNT AI</button>
+
+<div id="hnt-ai-chat">
+  <header>
+    ✦ HNT AI
+    <span onclick="hntToggleAI()" style="float:right;cursor:pointer">✕</span>
+  </header>
+
+  <div id="hnt-ai-messages">
+    <div class="hnt-message hnt-bot">
+      Bonjour ! Je suis HNT AI. Comment puis-je vous aider ?
+      <span class="hnt-time">Maintenant</span>
+    </div>
+  </div>
+
+  <div class="hnt-input-area">
+    <input id="hnt-ai-input" placeholder="Écrivez votre message...">
+    <button id="hnt-ai-send" onclick="hntAskAI()">➤</button>
+  </div>
+</div>
+  <script>
+function hntToggleAI() {
+  const chat = document.getElementById("hnt-ai-chat");
+  chat.style.display = chat.style.display === "block" ? "none" : "block";
+}
+
+function hntAskAI() {
+  const input = document.getElementById("hnt-ai-input");
+  const messages = document.getElementById("hnt-ai-messages");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  function addMessage(text, type) {
+    const bubble = document.createElement("div");
+    bubble.className = "hnt-message " + type;
+    bubble.textContent = text;
+
+    const time = document.createElement("span");
+    time.className = "hnt-time";
+    time.textContent = new Date().toLocaleTimeString("fr-FR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+    bubble.appendChild(time);
+    messages.appendChild(bubble);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  addMessage(question, "hnt-user");
+  input.value = "";
+
+  const q = question.toLowerCase();
+  let answer = "Je suis HNT AI, l'assistant officiel de HNT FILS. Posez-moi votre question et je ferai de mon mieux pour vous répondre.";
+
+const knowledge = [
+  {
+    keywords: ["qui est henock", "henock ntambue", "qui est hnt"],
+    response: "Henock Ntambue, connu sous les initiales HNT, est le fondateur de l'univers HNT FILS. Il est pharmacien en formation et passionné de science galénique."
+  },
+  {
+    keywords: ["hnt fils", "portail hnt"],
+    response: "HNT FILS est un univers personnel et professionnel consacré à l'identité, à la formation, à la carrière, aux entreprises et aux projets de Henock Ntambue."
+  },
+  {
+    keywords: ["pharmacie", "pharmacien", "galenique", "galénique"],
+    response: "Henock Ntambue poursuit une formation en pharmacie. Il s'intéresse particulièrement à la science galénique et à l'industrie pharmaceutique."
+  },
+  {
+    keywords: ["hnt invest", "investissement", "investir"],
+    response: "HNT INVEST est un projet entrepreneurial de Henock Ntambue, orienté vers le commerce, les investissements et le développement économique."
+  },
+  {
+    keywords: ["entreprise", "entreprises", "activite", "activité"],
+    response: "L'univers HNT FILS ambitionne de réunir plusieurs activités entrepreneuriales et professionnelles sous une même vision."
+  },
+  {
+    keywords: ["projet", "projets", "ambition", "avenir"],
+    response: "La vision HNT FILS est de construire un univers durable associant formation, entrepreneuriat, innovation et développement."
+  },
+  {
+    keywords: ["contact", "whatsapp", "email", "e-mail"],
+    response: "Vous pouvez contacter HNT FILS par WhatsApp au +243 980 846 550 ou par e-mail à henockntambuewantambuehntfils@gmail.com."
+  },
+  {
+    keywords: ["bonjour", "salut", "bonsoir", "coucou"],
+    response: "Bonjour et bienvenue dans HNT AI ! Je suis heureux de vous accueillir. Que souhaitez-vous savoir sur HNT FILS ?"
+  },
+  {
+    keywords: ["merci", "remercie"],
+    response: "Avec plaisir ! HNT AI reste à votre disposition pour vous renseigner sur l'univers HNT FILS."
+  }
+];
+
+const normalizedQuestion = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+const match = knowledge.find(item =>
+  item.keywords.some(keyword =>
+    normalizedQuestion.includes(
+      keyword.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    )
+  )
+);
+
+if (match) {
+  answer = match.response;
+}
+  setTimeout(function() {
+  addMessage(answer, "hnt-bot");
+}, 500);
+}
+
+document.getElementById("hnt-ai-input").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    hntAskAI();
+  }
+});
+</script>
+  
+  <style>
+#hnt-dashboard {
+  background: #080808;
+  color: white;
+  padding: 35px 20px;
+  margin: 30px auto;
+  border: 1px solid #d6ad55;
+  border-radius: 16px;
+  max-width: 1100px;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.dashboard-header span {
+  color: #d6ad55;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+.dashboard-header h2 {
+  color: #d6ad55;
+  font-size: 28px;
+  margin: 12px 0;
+}
+
+.dashboard-header p {
+  color: #aaa;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.dashboard-card {
+  background: #171717;
+  border: 1px solid #554522;
+  border-radius: 12px;
+  padding: 22px;
+  transition: 0.3s;
+}
+
+.dashboard-card:hover {
+  border-color: #d6ad55;
+  transform: translateY(-4px);
+}
+
+.dashboard-card h3 {
+  color: #d6ad55;
+  font-size: 17px;
+}
+
+.dashboard-card p {
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.dashboard-card span {
+  color: #aaa;
+  font-size: 13px;
+}
+</style>
+</body>
+</html>
