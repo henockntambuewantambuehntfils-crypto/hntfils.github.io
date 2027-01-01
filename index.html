@@ -337,52 +337,6 @@ footer p {font-size:13px}
   }
 }
 
-/* LUMIÈRES LED ROUGES, BLANCHES ET NOIRES */
-
-.hnt-leds {
-  position: absolute;
-  z-index: 2;
-  inset: 4px 5px auto;
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.hnt-leds span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #e60000;
-  box-shadow: 0 0 7px currentColor;
-  animation: hntBlink2027 1s infinite alternate;
-}
-
-.hnt-leds span:nth-child(2n) {
-  background: #fff;
-  animation-delay: .4s;
-}
-
-.hnt-leds span:nth-child(3n) {
-  background: #222;
-  animation-delay: .7s;
-}
-
-@keyframes hntBlink2027 {
-  from {
-    opacity: .25;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hnt-marquee-track,
-  .hnt-leds span {
-    animation: none;
-  }
-}
-
 /* HNT FILS — ÉCLAIRAGE LED 2027 */
 
 .hnt-leds {
